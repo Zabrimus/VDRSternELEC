@@ -139,6 +139,10 @@ PKG_DEPENDS_TARGET+=" _vdr-plugin-text2skin"
 PKG_DEPENDS_TARGET+=" _vdr-skin-pearlhd"
 # PKG_DEPENDS_TARGET+=" _vdr-skin-anthra-fst"
 
+# Plugin is currently disabled,
+# because the server counterpart is not yet released
+# PKG_DEPENDS_TARGET+=" _vdr-plugin-extepg"
+
 PKG_DEPENDS_TARGET+=" dash2ts"
 PKG_DEPENDS_TARGET+=" _preloader"
 

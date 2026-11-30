@@ -21,9 +21,26 @@ jobs:
       - name: Update packages
         run: |
           ./update.sh -p > commit.body.full
-          ./update.sh -s _cefbrowser >> commit.body.full
           ./update.sh -s _remotetranscode >> commit.body.full
-          ./update.sh -s _vtuner-ng >> commit.body.full
+s
+          for i in packages/addons/*; do 
+            if [ -d $i ] && [ "$i" != "packages/addons/addon-depends" ]; then 
+                ./update.sh -s `basename $i` >> commit.body.full; 
+            fi; 
+          done
+          
+          for i in packages/addons/addon-depends/*; do 
+            if [ -d $i ]; then 
+                ./update.sh -s `basename $i` >> commit.body.full; 
+            fi; 
+          done
+
+          for i in packages/tools/*; do 
+            if [ -d $i ]; then 
+                ./update.sh -s `basename $i` >> commit.body.full; 
+            fi; 
+          done
+          
           cat commit.body.full | grep -v "no update available" | grep -v -i "skipped" | grep -v "Try update" | grep -v "checking" > commit.body
           
           CM=`cat commit.body.full | grep "replacing PKG_VERSION and PKG_SHA256" | awk '{ print $7; }' | xargs`        

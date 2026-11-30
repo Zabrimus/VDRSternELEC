@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="cefbrowser"
-PKG_VERSION="bb7506d3b18d0e303f9a428e36c8702ae1c1d141"
-PKG_SHA256="1919b9805820f4cffe728865be4f60a77b23c1fcbe65e9df4579681bfbd91dd7"
+PKG_VERSION="eb9d327ec96b1e6a1f43e42793b56dee91569cc2"
+PKG_SHA256="94da20a94d7d76af545e79d5ac61586483a4680579ca5ce5a5b4e036f5150ca4"
 PKG_LICENSE="LPGL"
 PKG_SITE="https://github.com/Zabrimus/cefbrowser"
 PKG_URL="https://github.com/Zabrimus/cefbrowser/archive/${PKG_VERSION}.zip"

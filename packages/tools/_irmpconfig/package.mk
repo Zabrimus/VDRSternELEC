@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_irmpconfig"
-PKG_VERSION="4818efbbcd5d03638274d1959788a650947e33c4"
-PKG_SHA256="91392e726fb600c6c72a479a3cb6ef1bf9a01b6156cbc611fc1692095da3ca91"
+PKG_VERSION="c0bcebf16de193dafdd95bc036ce1b916ba302d8"
+PKG_SHA256="3114194975242e8d1169d0c649a4e666153d9558fa4adcdf002da0d0d7c66ddc"
 PKG_LICENSE="GPL 2"
 PKG_SITE="https://github.com/j1rie/IRMP_PICO"
 PKG_URL="https://github.com/j1rie/IRMP_PICO/archive/${PKG_VERSION}.zip"

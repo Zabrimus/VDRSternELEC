@@ -22,7 +22,7 @@ jobs:
         run: |
           ./update.sh -p > commit.body.full
           ./update.sh -s _remotetranscode >> commit.body.full
-s
+
           for i in packages/addons/*; do 
             if [ -d $i ] && [ "$i" != "packages/addons/addon-depends" ]; then 
                 ./update.sh -s `basename $i` >> commit.body.full; 

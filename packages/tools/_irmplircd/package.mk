@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_irmplircd"
-PKG_VERSION="fe096b3f35ca753b88decc83b648ee85392f84fc"
-PKG_SHA256="5e640dd529d7ae9d1ed514b3ca145827b78b166c16672f265b6ef1a54d5722b5"
+PKG_VERSION="f8ade3ab5bb5ca2e557d7bb0662a6beecd81b640"
+PKG_SHA256="a945d3bc15e4a182bed03582491b19e8424e384cf12a987fc86e98033be2fa76"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/realglotzi/irmplircd"
 PKG_URL="https://github.com/realglotzi/irmplircd/archive/${PKG_VERSION}.zip"

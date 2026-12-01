@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-live"
-PKG_VERSION="e79c8340f5f408ba9be9b981f3bfc150f298063d"
-PKG_SHA256="497d237ecc900e722721833361b3e0b796bc430e545375e10a485f296f0bc5b5"
+PKG_VERSION="76583d24d004e9208a30906f3220448078d98e0e"
+PKG_SHA256="412d593312c4397264dc31b93b2edb0fc06e42aec9c91364b08394f35fca81a1"
 PKG_LICENSE="GPL"
 PKG_SITE="https://codeberg.org/MarkusE/vdr-plugin-live"
 PKG_URL="https://codeberg.org/MarkusE/vdr-plugin-live/archive/${PKG_VERSION}.tar.gz"

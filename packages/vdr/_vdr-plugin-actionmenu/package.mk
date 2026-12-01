@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-actionmenu"
-PKG_VERSION="d642c039c79cd4e83b6b2bbb7c80cbc37c4b3026"
-PKG_SHA256="59e445e13c7d51485e216224d7a50fec739cfdfff766decf82a86ff638df0165"
+PKG_VERSION="c185aa7b646e728593db11a6c88dd2a923efdaeb"
+PKG_SHA256="0fa8f1999f1d22fe996b3866b9ca3fe43bdf65a95c0f1351a839aba7da013e1c"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/rellla/vdr-plugin-actionmenu"
 PKG_URL="https://github.com/rellla/vdr-plugin-actionmenu/archive/${PKG_VERSION}.zip"

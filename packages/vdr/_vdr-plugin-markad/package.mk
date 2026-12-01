@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-markad"
-PKG_VERSION="c0cc4f34f7c6edb57f99d6dc1b5b3bee382a10cf"
-PKG_SHA256="18488bba81c0846f9b086dd5482c6bbc6fa98f5810c39e1345039bb1182b067e"
+PKG_VERSION="322737d3f8e0a81a494bc9d6e09c720f6565288f"
+PKG_SHA256="475fcd39831b344084aab07ed62e3773b5934c99c9aec620fa4ac5f1cfe57325"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/kfb77/vdr-plugin-markad"
 PKG_URL="https://github.com/kfb77/vdr-plugin-markad/archive/${PKG_VERSION}.zip"

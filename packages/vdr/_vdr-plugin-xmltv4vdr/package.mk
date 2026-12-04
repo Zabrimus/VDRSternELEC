@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-xmltv4vdr"
-PKG_VERSION="710ac392dff1ae4b05f97d7dee9bfa88db3e57a7"
-PKG_SHA256="0005b021e576c897da3006f7783b2b5f49b17086d74e761730f8fb49b8d44a7c"
+PKG_VERSION="f4887ac27e31d6790d42f3fbf245762d15be067f"
+PKG_SHA256="873f98f2426f76604582dd183030594ac38fc2d89bb56e9a4c33819e5802268c"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/FireFlyVDR/vdr-plugin-xmltv4vdr"
 PKG_URL="https://github.com/FireFlyVDR/vdr-plugin-xmltv4vdr/archive/${PKG_VERSION}.zip"

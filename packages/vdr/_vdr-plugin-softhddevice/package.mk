@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-softhddevice"
-PKG_VERSION="0413e6aa230849367ad7fbf88b170cbdbee46282"
-PKG_SHA256="c6878d68ed4da3cffb5882e4c80a768636007df2fb0a926d0ece59c6088a6d23"
+PKG_VERSION="85b60c4c52271f30d052d11707ee45c80989618d"
+PKG_SHA256="9f15ad325280fc83bf422a52cf6f26144148944444b57d05540c4205dcd1bdec"
 PKG_LICENSE="AGPLv3"
 PKG_SITE="https://github.com/ua0lnj/vdr-plugin-softhddevice"
 PKG_URL="https://github.com/ua0lnj/vdr-plugin-softhddevice/archive/${PKG_VERSION}.zip"

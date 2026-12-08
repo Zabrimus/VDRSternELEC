@@ -25,6 +25,7 @@ post_makeinstall_target() {
    rm -rf ${INSTALL}/usr/local/bin
       mkdir -p ${INSTALL}/usr/local/bin
       cp -PR ${PKG_DIR}/bin/* ${INSTALL}/usr/local/bin
+      chmod +x ${INSTALL}/usr/local/bin/*
 
    mkdir -p ${INSTALL}/usr/lib/systemd/system
       cp ${PKG_DIR}/_system.d/amremote.service ${INSTALL}/usr/lib/systemd/system

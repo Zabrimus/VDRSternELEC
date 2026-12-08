@@ -25,7 +25,7 @@ import pwd
 import sys
 from argparse import ArgumentParser
 
-sys.path.append(r'/storage/lib/python')
+sys.path.append(r'/usr/lib/python')
 
 from evdev import UInput, InputDevice, ecodes, categorize
 

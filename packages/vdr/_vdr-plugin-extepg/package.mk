@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-extepg"
-PKG_VERSION="048e46b311dabc3bfe9b8ae81936598eb4e8d81d"
-PKG_SHA256="27ad65cf7530453921e78781cabcdd207cf5030afcb64a601645e5cb97e701ff"
+PKG_VERSION="44f77a26f9d4e9bfc0356b91006b4e7bcaabaf83"
+PKG_SHA256="9d9078516c47849330430d255ad742a57a53ead8ff210f5b86b118e27c614f77"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/Zabrimus/vdr-plugin-extepg"
 PKG_URL="https://github.com/Zabrimus/vdr-plugin-extepg/archive/${PKG_VERSION}.zip"

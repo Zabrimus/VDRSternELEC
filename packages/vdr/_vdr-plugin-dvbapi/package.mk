@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-dvbapi"
-PKG_VERSION="7e8d5ad2df531676d1860058ae022e605ae40d4e"
-PKG_SHA256="1ab0f474ef7d7b635e9b62198f338fcf27bc6f8f361b153de89bb92eaa8a0679"
+PKG_VERSION="52ed8b060d77bd359d84b46f6b8904f17eb24924"
+PKG_SHA256="e5075e60da9458c9ce10ad1e05d9d46fda8cc4f9b8eb1e221dc79fdd0deef03a"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/manio/vdr-plugin-dvbapi"
 PKG_URL="https://github.com/manio/vdr-plugin-dvbapi/archive/${PKG_VERSION}.tar.gz"

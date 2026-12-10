@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-epg2vdr"
-PKG_VERSION="3031c71b26ad7bb844e98b1b36cfb68137f15e2d"
-PKG_SHA256="10bd606aefa1b1d06b7888127985d04ede6569176f4d439e87553f7f72394e43"
+PKG_VERSION="b49805bf570e68d306d56cae4af14df48bbb24e6"
+PKG_SHA256="b159783fd5c009d7d041b78c228c66b983c14157ffc9f58478c348b21ee63d56"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/horchi/vdr-plugin-epg2vdr"
 PKG_URL="https://github.com/horchi/vdr-plugin-epg2vdr/archive/${PKG_VERSION}.zip"

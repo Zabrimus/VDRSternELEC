@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-dvd"
-PKG_VERSION="0e8ce62806c5665c47a8ade66d072d254b7fcf8e"
-PKG_SHA256="2deb4529b0934e49ce8b059ad1204b19e61ec6e7a465579ade069bb23ec9dc23"
+PKG_VERSION="d515588ebc5e893a0b02fe1a5ed83b81b476c1dd"
+PKG_SHA256="eeff93bc4aa3106813b25eca8a343cb8aa1b6f6d2d081d2a4d11f3afe9e0c51e"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/vdr-projects/vdr-plugin-dvd"
 PKG_URL="https://github.com/vdr-projects/vdr-plugin-dvd/archive/${PKG_VERSION}.zip"

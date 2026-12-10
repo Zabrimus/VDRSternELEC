@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-softhdodroid"
-PKG_VERSION="f22c76a8756a8a17b67b52627d4f619bd8a72278"
-PKG_SHA256="640766b0b2c7804964daa2a69cd27e7d50f14bd1dedac2660ee3639a1428cafb"
+PKG_VERSION="d47a525c3f17da34236623f953ea8694f798fc82"
+PKG_SHA256="db28153fff54d0cc496984488d05561e57679fa1937d1d42447c879a0b117db6"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/jojo61/vdr-plugin-softhdodroid"
 PKG_URL="https://github.com/jojo61/vdr-plugin-softhdodroid/archive/${PKG_VERSION}.zip"

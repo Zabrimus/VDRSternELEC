@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-osdteletext"
-PKG_VERSION="0454171c8c046f61fc8c86e15e7fdf19011cd642"
-PKG_SHA256="8425c6ed237907edfcce13c81365541938f3dbc7594819c598c383375ecf63b9"
+PKG_VERSION="6e1a7976c636ecdecfb119be42e7ab7bd89dc6d6"
+PKG_SHA256="551504c03ad1180ea178f7b3fc961e291462d11316fd479d1f3116f584a4063a"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/vdr-projects/vdr-plugin-osdteletext"
 PKG_URL="https://github.com/vdr-projects/vdr-plugin-osdteletext/archive/${PKG_VERSION}.zip"

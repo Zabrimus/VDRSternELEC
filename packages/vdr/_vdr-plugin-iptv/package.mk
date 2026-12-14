@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-iptv"
-PKG_VERSION="2eab756c7fbf7a7e88183b94696965ce53ec217b"
-PKG_SHA256="82dc9bcde4d087677c4aec22cfbf6c2bb577a66d79eebafc2b7bc60b99daa96f"
+PKG_VERSION="3080fd9fb4b4b3837be30963305fabb4fbe30ade"
+PKG_SHA256="91533c3ff6b119c88de9e2abb8d1eb8add90778c4d5235730cd9c30591f0aaec"
 PKG_LICENSE="GPL"
 PKG_ORIGINAL_SITE="http://www.saunalahti.fi/~rahrenbe/vdr/iptv/"
 PKG_SITE="https://github.com/Zabrimus/vdr-plugin-iptv/"

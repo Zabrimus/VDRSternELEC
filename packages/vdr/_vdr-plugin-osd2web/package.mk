@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-osd2web"
-PKG_VERSION="590a3168429c21a071221c06b5921dab3f72d68a"
-PKG_SHA256="d1225e508fda98969335fc8ed38d08f3f799adb7c18a22b287f3e20482d8f7ad"
+PKG_VERSION="4a7bcde364be9e2025eab9bb1db9ff70a269fbf2"
+PKG_SHA256="01dd615a3daa4e2b7d1506656b2873c701d82b036622b5f41d1911a4ada828ef"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/horchi/vdr-plugin-osd2web"
 PKG_URL="https://github.com/horchi/vdr-plugin-osd2web/archive/${PKG_VERSION}.zip"

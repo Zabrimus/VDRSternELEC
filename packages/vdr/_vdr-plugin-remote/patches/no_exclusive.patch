@@ -1,0 +1,24 @@
+diff -ru8bBwd a/remote.c b/remote.c
+--- a/remote.c	2022-01-12 21:03:54.000000000 +0100
++++ b/remote.c	2026-11-20 20:55:23.890000000 +0100
+@@ -289,18 +289,20 @@
+     }
+ 
+     // grab device if possible (kernel 2.6)
+ #ifndef EVIOCGRAB
+     // required if an old /usr/include/linux/input.h is used with a new kernel :-(
+ #define EVIOCGRAB  _IOW('E', 0x90, int)   /* Grab/Release device */
+ #endif
+     data[0] = 1;
++#if 0 //kein exklusiver Zugriff w/ Wechsel vdr/kodi
+     if (ioctl(f, EVIOCGRAB, data) == 0)
+         dsyslog("%s: exclusive access granted", name);
++#endif
+ 
+     // setup keymap
+     const char *setupStr = GetSetup();
+     char kDevname[256]; memset(kDevname, 0, sizeof kDevname);
+     uint32_t kOptions = 0;
+     int kAddr = -1;
+ 
+     if (setupStr)

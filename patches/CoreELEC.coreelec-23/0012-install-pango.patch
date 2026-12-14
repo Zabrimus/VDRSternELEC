@@ -1,0 +1,13 @@
+diff --git a/packages/graphics/pango/package.mk b/packages/graphics/pango/package.mk
+index d83f96cebc..68ba504268 100644
+--- a/packages/graphics/pango/package.mk
++++ b/packages/graphics/pango/package.mk
+@@ -18,8 +18,6 @@ configure_package() {
+     PKG_DEPENDS_TARGET+=" libX11 libXft"
+     PKG_DEPENDS_CONFIG+=" libXft"
+     PKG_BUILD_FLAGS="-sysroot"
+-  elif [ ${DISPLAYSERVER} != "wl" ]; then
+-    PKG_BUILD_FLAGS="-sysroot"
+   fi
+ }
+ 

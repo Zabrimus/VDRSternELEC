@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-statusleds2irmp"
-PKG_VERSION="c0bcebf16de193dafdd95bc036ce1b916ba302d8"
-PKG_SHA256="3114194975242e8d1169d0c649a4e666153d9558fa4adcdf002da0d0d7c66ddc"
+PKG_VERSION="40c9389eccf2afa8d6e392492c90ace3cf38e23a"
+PKG_SHA256="a55276746d4b7208922cbd2e0ba4e82e0b73c87abd8d396fc1df0b56c9ddc148"
 PKG_LICENSE="GPL 2"
 PKG_SITE="https://github.com/j1rie/IRMP_PICO"
 PKG_URL="https://github.com/j1rie/IRMP_PICO/archive/${PKG_VERSION}.zip"

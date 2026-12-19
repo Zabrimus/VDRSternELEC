@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-extrecmenung"
-PKG_VERSION="2187241ac6e654ffa3e1aba5e93170304f07f8f7"
-PKG_SHA256="dfa9909d48fc4138b3c27d4493d656d7159edd6361a12f4946d35dc1bb0b31ce"
+PKG_VERSION="cb6bedc5614a8cb3ca3355bad28e402cce5b9750"
+PKG_SHA256="b0cce79de99a7ecf22f2466a7c079b0b8dab89305f7bff32617a770737285b65"
 PKG_LICENSE="GPL"
 PKG_SITE="https://gitlab.com/kamel5/extrecmenung.git"
 PKG_URL="https://gitlab.com/kamel5/extrecmenung/-/archive/${PKG_VERSION}/extrecmenung-${PKG_VERSION}.tar.gz"

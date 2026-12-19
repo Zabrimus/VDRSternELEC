@@ -2,8 +2,8 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="_inputstream.adaptive"
-PKG_VERSION="21.5.9-Omega"
-PKG_SHA256="e391b3ea4dd353c44d1819ae8db6eb5da6cfa73408ff134703bd436c7b194df7"
+PKG_VERSION="21.5.26-Omega"
+PKG_SHA256="c6fca33834d6bbba70766a0a1795cf75a6e6e3a1836e67a0bbae721df3de617e"
 PKG_REV="1"
 PKG_ARCH="any"
 PKG_LICENSE="GPL"

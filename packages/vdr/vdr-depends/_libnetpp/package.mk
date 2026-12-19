@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_libnetpp"
-PKG_VERSION="81381ca4cb35a48ce56b5e8b751838b6181b6b70"
-PKG_SHA256="4169fd7874d2ed6afeef09a27360bebd2fd31e1290a065d81064f6749224fd8d"
+PKG_VERSION="c1134cc736dee7ab7b28fe945606fb8802563762"
+PKG_SHA256="f1c76ff5cbf952b5ee643a974592b71783e48443e2d52f6eb609fa1620e1ee8f"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/jowi24/libnetpp"
 PKG_URL="https://github.com/jowi24/libnetpp/archive/${PKG_VERSION}.zip"

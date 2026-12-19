@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-tvscraper"
-PKG_VERSION="ef99b6fea77b1fc21055d23a763748948e594698"
-PKG_SHA256="62b4a41e4e9dc183b156b562d07c3462ec3fc8cf26cbf09885b0fac1b3cd972b"
+PKG_VERSION="ddc59907822e7821f0b0139925a5e31699825ad4"
+PKG_SHA256="286f2bcc131a764e53b44fbfdfda1a19aed7d76a86db0b4e54834292003dbdce"
 PKG_LICENSE="GPL"
 PKG_SITE="https://codeberg.org/MarkusE/vdr-plugin-tvscraper"
 PKG_URL="https://codeberg.org/MarkusE/vdr-plugin-tvscraper/archive/${PKG_VERSION}.tar.gz"

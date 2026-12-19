@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-weatherforecast"
-PKG_VERSION="842b086b65a7116a7aa5a2142097a2b2220f4c3c"
-PKG_SHA256="9f9e8e58952655b9dda514bee993dff9ba2fb678f7aa1d71f367805c7c9d9db5"
+PKG_VERSION="2976a4b99fef8f577127f08e82e05dde1383917f"
+PKG_SHA256="77e09c8c1b3259c929412bac24cac63e2d4e524c0c1cf8b63a5de3e92dd39675"
 PKG_LICENSE="GPL"
-PKG_SITE="https://github.com/vdr-projects/vdr-plugin-weatherforecast"
-PKG_URL="https://github.com/vdr-projects/vdr-plugin-weatherforecast/archive/842b086b65a7116a7aa5a2142097a2b2220f4c3c.zip"
+PKG_SITE="https://github.com/horchi/vdr-plugin-weatherforecast"
+PKG_URL="https://github.com/horchi/vdr-plugin-weatherforecast/archive/${PKG_VERSION}.zip"
 PKG_SOURCE_DIR="vdr-plugin-weatherforecast-${PKG_VERSION}"
 PKG_DEPENDS_TARGET="toolchain _vdr _vdr-plugin-skindesigner vdr-helper"
 PKG_DEPENDS_CONFIG="_vdr _vdr-plugin-skindesigner"

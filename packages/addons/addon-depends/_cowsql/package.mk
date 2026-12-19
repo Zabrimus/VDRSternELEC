@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_cowsql"
-PKG_VERSION="1.15.4"
-PKG_SHA256="91d023adf66d00eed0cd774db4e8a7d063d0d8c2d475e1edb8c7b42367f53f76"
+PKG_VERSION="1.15.10"
+PKG_SHA256="c6ee9d9b3d78e373f945f1b93782d5acc4a7d717335b2c0a19b7801169537dc1"
 PKG_LICENSE="LGPL 3"
 PKG_SITE="https://github.com/cowsql/cowsql"
 PKG_URL="https://github.com/cowsql/cowsql/archive/refs/tags/v${PKG_VERSION}.zip"

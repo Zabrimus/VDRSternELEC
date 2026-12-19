@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="dash2ts"
-PKG_VERSION="b3fcf734bc8c7329c718c54903fae2c659f58641"
-PKG_SHA256="e0eda64527d64f70707b1469c6b731e69ff7897d5cfd49a68ab67d094c9ab489"
+PKG_VERSION="309cf01df9737146ef72adb717fe46c139d9b644"
+PKG_SHA256="5b633c79df9852a65e94570aa7f8396b2f1408439475bec2a101553ca2c7e7f7"
 PKG_LICENSE="AGPLv3"
 PKG_SITE="https://github.com/jojo61/dash2ts"
 PKG_URL="https://github.com/jojo61/dash2ts/archive/${PKG_VERSION}.zip"

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_spice_vdagent"
-PKG_VERSION="f0dc2b098d7a5cb6bd317e0682851b3d9cbc2836"
-PKG_SHA256="a3116a1fc3201edbc097bc12410893906ba82bfe6898135beab91fdcd573f0ed"
+PKG_VERSION="ca216d3f2ae12e9c6791adcfc7ef98eb44361d25"
+PKG_SHA256="29eb8d92e99dcf86ee37cfcaa7235b4421a9eb9952f93862948ecb71372b44fa"
 PKG_LICENSE="GPL3"
 PKG_SITE="https://gitlab.freedesktop.org/spice/linux/vd_agent.git"
 PKG_URL="https://gitlab.freedesktop.org/spice/linux/vd_agent/-/archive/${PKG_VERSION}/vd_agent-${PKG_VERSION}.tar.gz"

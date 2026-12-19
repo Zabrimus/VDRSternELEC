@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_libfritzpp"
-PKG_VERSION="0b87ad3b75614bfb12473996588cd6fa68a1b2fc"
-PKG_SHA256="171394066c33c8138ab2a45eb3d73241f3ba880c1ff79ed4cf600862de7a18cb"
+PKG_VERSION="2553902105ace9cc77435130fccae52bbd9f777f"
+PKG_SHA256="8ebda726829e62817bed66d387a4a9a3c75044e106f5d4ffa0e7a90ae30a4c10"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/jowi24/libfritzpp"
 PKG_URL="https://github.com/jowi24/libfritzpp/archive/${PKG_VERSION}.zip"

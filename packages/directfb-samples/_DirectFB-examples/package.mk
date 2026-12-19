@@ -3,8 +3,8 @@
 # Copyright (C) 2019-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="_DirectFB-examples"
-PKG_VERSION="eecf1019b29933a45578e62aea5f08a884d30fbc"
-PKG_SHA256="4bcdd40641c714b7169894678807f177e191a14cbc7e17df213411de111d1afc"
+PKG_VERSION="aa009c780a8179b20b6ec2adb472500b7e30bd34"
+PKG_SHA256="1854849ddeaed31cac646205fd09135382ddae49b4d0009411ab9219208b03c9"
 PKG_LICENSE="LPGL"
 PKG_SITE="https://github.com/directfb2/DirectFB-examples"
 PKG_URL="https://github.com/directfb2/DirectFB-examples/archive/${PKG_VERSION}.zip"

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_thrift"
-PKG_VERSION="0.24.0"
-PKG_SHA256="fd77a4e69892af7c6df430f660e17f881e30ee95c341e02e49595c1ff03a1eef"
+PKG_VERSION="0.25.0"
+PKG_SHA256="21ba907eafe7a62c2ef601f78d88840136d32fcb76ee684f3f6bb0199e4b3ef8"
 PKG_LICENSE="Apache License 2.0"
 PKG_SITE="https://github.com/apache/thrift"
 PKG_URL="https://github.com/apache/thrift/archive/refs/tags/v${PKG_VERSION}.zip"

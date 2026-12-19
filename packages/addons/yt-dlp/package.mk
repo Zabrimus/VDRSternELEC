@@ -2,7 +2,7 @@
 # Copyright (C) 2016-present Team LibreELEC (https://libreelec.tv)
 
 PKG_NAME="yt-dlp"
-PKG_VERSION="2025.12.08"
+PKG_VERSION="2026.12.12"
 PKG_SHA256="10bec5b2bfb367263e7e46ddb69187204506f9d67b7f01bb499d07fa0d54d4b7"
 PKG_LICENSE="The Unlicense / GPL3"
 PKG_SITE="https://github.com/yt-dlp/yt-dlp"

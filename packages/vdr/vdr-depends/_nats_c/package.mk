@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_nats_c"
-PKG_VERSION="3.11.0"
-PKG_SHA256="9ee45cd502a49dbd29bed491286a4926e5e53f14a8aacad413c0cf4a057abee0"
+PKG_VERSION="3.15.0"
+PKG_SHA256="aed133ecf121b0ec454c9d28d34edab41898f56a67dacce09a1a645e84c0edfe"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/nats-io/nats.c"
-PKG_URL="https://github.com/nats-io/nats.c/archive/refs/tags/v3.11.0.tar.gz"
+PKG_URL="https://github.com/nats-io/nats.c/archive/refs/tags/v${PKG_VERSION}.tar.gz"
 PKG_DEPENDS_TARGET="toolchain _libsodium openssl"
 PKG_LONGDESC="A C client for NATS"
 PKG_BUILD_FLAGS="+speed"

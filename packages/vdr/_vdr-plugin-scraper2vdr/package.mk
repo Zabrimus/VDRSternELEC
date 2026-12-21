@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-scraper2vdr"
-PKG_VERSION="e6fd8ed8d0b624bc086ed577729b7b1783dc1605"
-PKG_SHA256="700ec3187853146b6cf824f54ebbcff6d5839a56cffd1e3d51e3f35292c36bda"
+PKG_VERSION="3d1eb079fb8d4470d65562194980dbf32e2cbc5d"
+PKG_SHA256="aa48379e4e4af5d2d7eb217cff8bb7769db899852bbe4e131f2f66f0b499593e"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/horchi/scraper2vdr"
 PKG_URL="https://github.com/horchi/scraper2vdr/archive/${PKG_VERSION}.zip"

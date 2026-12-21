@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-skinflatplus"
-PKG_VERSION="3ed4a187355ff82a547df8301e1455a5102d797a"
-PKG_SHA256="6b70585d70ba66dfb176904a33df3eb9eca6a2f404a232cf7328b3b8939c80ad"
+PKG_VERSION="a0cd051effba323eb2800fd3ff63cd62e088691a"
+PKG_SHA256="9387aaa24b53d49ac47d5387fefaed60c2ae67189c84900542b3d280ed6b06dc"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/MegaV0lt/vdr-plugin-skinflatplus"
 PKG_URL="https://github.com/MegaV0lt/vdr-plugin-skinflatplus/archive/${PKG_VERSION}.zip"

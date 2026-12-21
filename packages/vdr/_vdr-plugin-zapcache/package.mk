@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-zapcache"
-PKG_VERSION="d0cc5c49cb0e8da105b639601e062788ca3f54c7"
-PKG_SHA256="c7abe411f1962ea68c8c83bd0825741ebb129ba05fbbc3a56f2f92c69ed6b1db"
+PKG_VERSION="61067ebede96c7e874eaad2fb52e4371e7101ac8"
+PKG_SHA256="6c2e280f2732def8f10058ff5cff8d1c7a87a9eadde0834605ae9fe55133b147"
 PKG_LICENSE="AGPLv3"
 PKG_SITE="https://github.com/rellla/vdr-plugin-zapcache"
 PKG_URL="https://github.com/rellla/vdr-plugin-zapcache/archive/${PKG_VERSION}.zip"

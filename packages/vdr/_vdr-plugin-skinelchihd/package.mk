@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-skinelchihd"
-PKG_VERSION="b61c844413250d9d8a4da5068155ff3d5033c3e2"
-PKG_SHA256="5af77f24fd3e1666b340438fd80974e7b2282f31a8763387536e50a4b530b143"
+PKG_VERSION="53e6ef60e76371e389ae5cf489133ba693aa4523"
+PKG_SHA256="0a748e096c74e943c63a8ade7a8dcde3b29f062758f09a1b726545ac07a0acbd"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/FireFlyVDR/vdr-plugin-skinelchihd"
 PKG_URL="https://github.com/FireFlyVDR/vdr-plugin-skinelchihd/archive/${PKG_VERSION}.zip"

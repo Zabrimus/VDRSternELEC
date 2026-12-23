@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-epgsearch"
-PKG_VERSION="13edd032f2fb2938d52970cdc9783f8bf9e12249"
-PKG_SHA256="4d73acb7ff331a57c605115bab9a63778ac426049c0e5df6ad9015624630c34e"
+PKG_VERSION="8e3eabe2da4369a09c53644b6315ec80d9a0a54e"
+PKG_SHA256="850593ce5ed515fc4f38d25e88fe28330772d0375c98b5727d6fab00445478c1"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/vdr-projects/vdr-plugin-epgsearch"
 PKG_URL="https://github.com/vdr-projects/vdr-plugin-epgsearch/archive/${PKG_VERSION}.tar.gz"

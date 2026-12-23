@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-satip"
-PKG_VERSION="769e2598dae46b9305f6efad538bc49f09f538b4"
-PKG_SHA256="4132697d76dfb8da45dee558b22b51c16f0688f305b5a633829f72b177782dc5"
+PKG_VERSION="7f1e2bc0153c487435390162c49a178c1e4bdef4"
+PKG_SHA256="3d2d547eb3c9f978c25a2ffff829873d63ee91d21c01fed0dae30ea7d31d055a"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/FireFlyVDR/vdr-plugin-satip"
 PKG_URL="https://github.com/FireFlyVDR/vdr-plugin-satip/archive/${PKG_VERSION}.zip"

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-restfulapi"
-PKG_VERSION="e1df9a5ad986063e1806c5bac639207947a45df5"
-PKG_SHA256="16183e3e25aa4d22e5f9a193dad9d0ef5b975ead0b44bca560977b326e2eea0a"
+PKG_VERSION="b64fd852df2d15ffee33a2e910fa0ec742595364"
+PKG_SHA256="29379d94922497dba7ffb71c2fcaae293078390389857d4e7de08ea64955b33f"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/yavdr/vdr-plugin-restfulapi"
 PKG_URL="https://github.com/yavdr/vdr-plugin-restfulapi/archive/${PKG_VERSION}.zip"

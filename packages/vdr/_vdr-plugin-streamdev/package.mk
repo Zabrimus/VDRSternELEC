@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-streamdev"
-PKG_VERSION="f1e0353267fa519a13a148b895b8612194b0b020"
-PKG_SHA256="6bdbd70a2fc038568eb37edbe10c391c782c637ae3e73c09bdb7d3a39c3dde0c"
+PKG_VERSION="7a7a3a0235d7925f06769cb75d6c74afc91fa90d"
+PKG_SHA256="65738004079ceb1d8ee6dd1e518a4d1293bc3424319426a4670a786b7905ce5c"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/vdr-projects/vdr-plugin-streamdev"
 PKG_URL="https://github.com/vdr-projects/vdr-plugin-streamdev/archive/${PKG_VERSION}.tar.gz"

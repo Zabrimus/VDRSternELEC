@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-tvguideng"
-PKG_VERSION="fe2bd897b860ca08da8a6d5f9f887b755e47013e"
-PKG_SHA256="1e6fb66bdc64368fa51ec3d2e25011e47f2bd1579e4bbdb8ec298db21c734ce5"
+PKG_VERSION="25fed134335d537851cbe7f720c599161f774571"
+PKG_SHA256="479241fe50059fce53fb03149a5682f8832a41b4c2bcb39b09cc062ac99166f0"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://gitlab.com/kamel5/tvguideng.git"
 PKG_URL="https://gitlab.com/kamel5/tvguideng/-/archive/${PKG_VERSION}/tvguideng-${PKG_VERSION}.tar.gz"

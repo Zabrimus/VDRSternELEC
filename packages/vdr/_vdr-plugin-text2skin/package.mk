@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-text2skin"
-PKG_VERSION="c0a6511a26263d74c5c23a0db6e2af65afdb189a"
-PKG_SHA256="f36eef2753d8c36f840ad879f39c290b7000fac3d5a1b58c932e513d0be7a6d6"
+PKG_VERSION="9f09240be7fc5267d33c495147725b1c746ebe87"
+PKG_SHA256="31d9ab5dfd54e3cc375179ac49a660c71c955f8398416829195ace757e062e20"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/unf/vdr-plugin-text2skin"
 PKG_URL="https://github.com/unf/vdr-plugin-text2skin/archive/${PKG_VERSION}.zip"

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-weatherforecast"
-PKG_VERSION="b76463b7c0ab992757df03e471428c271fb71312"
-PKG_SHA256="51a3ebbe13f50c29685fb1feea56286a924433802b73024a158c58574dec37f5"
+PKG_VERSION="784fb14a232176236720f8a49c5e5ed733eaf0a0"
+PKG_SHA256="a841d61270c386da46b2055bea42b0cb6a4e8c6695d935c71d39eb79468e98d0"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/horchi/vdr-plugin-weatherforecast"
 PKG_URL="https://github.com/horchi/vdr-plugin-weatherforecast/archive/${PKG_VERSION}.zip"

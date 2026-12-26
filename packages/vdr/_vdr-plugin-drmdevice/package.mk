@@ -2,8 +2,8 @@
 
 PKG_NAME="_vdr-plugin-drmdevice"
 
-PKG_VERSION="4434757c75698346531d69f369720de2252c330d"
-PKG_SHA256="48c08735e453661ac1302337a9600d88780954654651750162a5c1c5f9be05b1"
+PKG_VERSION="49c42173cdf80b40d3bb304abd11db869fc96d4c"
+PKG_SHA256="057d1ef62a8cc601402d32ab8d00a9f67c5bb0d46d402e4197209c861c9eaf99"
 PKG_SITE="https://github.com/rellla/vdr-plugin-drmdevice"
 PKG_URL="https://github.com/rellla/vdr-plugin-drmdevice/archive/${PKG_VERSION}.zip"
 PKG_LICENSE="GPL"

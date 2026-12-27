@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="cefbrowser"
-PKG_VERSION="6981978b8f08998e60f7b781765ab0a5c0ca158c"
-PKG_SHA256="ffd5975dd98dda391523994f8041221eabbc0f1cbc4f7be66bb2d063272bac1d"
+PKG_VERSION="7f185cb6069d336092253a71089309e867a6f54a"
+PKG_SHA256="927150328f5e78348fd2ba0f570163e5bd4c2179ace91032c506d818960183b4"
 PKG_LICENSE="LPGL"
 PKG_SITE="https://github.com/Zabrimus/cefbrowser"
 PKG_URL="https://github.com/Zabrimus/cefbrowser/archive/${PKG_VERSION}.zip"
@@ -89,10 +89,13 @@ addon() {
 	# copy cefbrowser: Release holds cefbrowser and its static content,
 	# its CEF files are part of the addon cefruntime
 	RELEASE="${PKG_BUILD}/.${TARGET_NAME}/Release"
-	cp -P  ${RELEASE}/cefbrowser ${ADDON_BUILD}/${PKG_ADDON_ID}/bin
+	cp -P ${RELEASE}/cefbrowser ${ADDON_BUILD}/${PKG_ADDON_ID}/bin
+	cp -P ${RELEASE}/joyn-kodi.py ${ADDON_BUILD}/${PKG_ADDON_ID}/bin
+
 	for i in js css database application fonts; do
 		cp -Pr ${RELEASE}/$i ${ADDON_BUILD}/${PKG_ADDON_ID}/data
 	done
+
 	cp -P  ${PKG_BUILD}/config/sockets.ini ${ADDON_BUILD}/${PKG_ADDON_ID}/etc/
 	cp -P  ${PKG_DIR}/config/fonts.conf ${ADDON_BUILD}/${PKG_ADDON_ID}/etc/
 	cp -P  ${PKG_DIR}/_system.d/* ${ADDON_BUILD}/${PKG_ADDON_ID}/system.d

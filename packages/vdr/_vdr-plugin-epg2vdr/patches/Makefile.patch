@@ -1,6 +1,6 @@
 diff -ru8bBwd a/lib/Makefile b/lib/Makefile
---- a/lib/Makefile	2023-02-14 17:45:10.000000000 +0100
-+++ b/lib/Makefile	2023-02-16 08:42:51.608887782 +0100
+--- a/lib/Makefile	2026-12-26 20:20:03.000000000 +0100
++++ b/lib/Makefile	2026-12-27 11:57:30.976260187 +0100
 @@ -21,17 +21,17 @@
  ifdef USECURL
     LIBOBJS += curl.o configuration.o thread.o
@@ -40,8 +40,8 @@ diff -ru8bBwd a/lib/Makefile b/lib/Makefile
  	@echo Building Lib ...
  	$(doLib) $@ $(LIBOBJS)
 diff -ru8bBwd a/Make.config b/Make.config
---- a/Make.config	2023-02-14 17:45:10.000000000 +0100
-+++ b/Make.config	2023-02-16 08:55:27.525379304 +0100
+--- a/Make.config	2026-12-26 20:20:03.000000000 +0100
++++ b/Make.config	2026-12-27 11:57:30.976590607 +0100
 @@ -36,35 +36,35 @@
    PYTHON ?= python3
  else
@@ -83,10 +83,10 @@ diff -ru8bBwd a/Make.config b/Make.config
  endif
  
 diff -ru8bBwd a/Makefile b/Makefile
---- a/Makefile	2023-02-14 17:45:10.000000000 +0100
-+++ b/Makefile	2023-02-17 07:50:13.145111641 +0100
-@@ -65,17 +65,17 @@
-        timer.o recording.o recinfofile.o \
+--- a/Makefile	2026-12-26 20:20:03.000000000 +0100
++++ b/Makefile	2026-12-27 11:57:56.660000000 +0100
+@@ -66,17 +66,17 @@
+        timer.o recording.o recinfofile.o channellist.o \
         status.o ttools.o svdrpclient.o \
         menu.o menusched.o menutimers.o menudone.o menusearchtimer.o
  
@@ -104,7 +104,7 @@ diff -ru8bBwd a/Makefile b/Makefile
  
  EPG2VDR_DATA_DIR = "/var/cache/vdr"
  
-@@ -101,17 +101,17 @@
+@@ -102,17 +102,17 @@
  PACKAGE = vdr-$(ARCHIVE)
  
  ### The name of the shared object file:
@@ -116,10 +116,10 @@ diff -ru8bBwd a/Makefile b/Makefile
 -INCLUDES += $(shell $(SQLCFG) --include)
 +INCLUDES += $(shell pkg-config --cflags libmariadb)
  
+ DEFINES += -DVDR_ARGS_DIR='"$(ARGSDIR)"'
  DEFINES += -DEPG2VDR -DLOG_PREFIX='"$(PLUGIN): "' $(USES)
  
  ifdef GIT_REV
     DEFINES += -DGIT_REV='"$(GIT_REV)"'
  endif
  
- ### The main target:

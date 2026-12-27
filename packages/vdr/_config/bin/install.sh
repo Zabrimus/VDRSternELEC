@@ -120,6 +120,42 @@ install_unit() {
   cp "$1" "$dest"
 }
 
+# Update user_agent.ini, some applications check the user agent (e.g. Joyn wants a TV
+# of 2020 or newer). Own changes are kept: only a file which is still one of the
+# delivered versions is replaced. user_agent.ini.dist is the last delivered version.
+update_user_agent() {
+  new="/storage/browser/addon.cefbrowser/data/database/user_agent.ini"
+  cur="/storage/browser/database/user_agent.ini"
+
+  # without the directory install_web copies all files
+  if [ ! -f "$new" ] || [ ! -d /storage/browser/database ]; then
+    return 0
+  fi
+
+  if [ -f "$cur" ] && ! cmp -s "$new" "$cur"; then
+    # the versions delivered before user_agent.ini.dist existed
+    case "$(md5sum < "$cur" | cut -d ' ' -f 1)" in
+      77042531937526677282d99eb53fb7c7|407a219155e205df8cfdb8b2b2995259|07944d381e605288b76a6a1483844178)
+        unchanged=1;;
+      *)
+        unchanged=0
+        cmp -s "$cur" "$cur.dist" && unchanged=1;;
+    esac
+
+    if [ "$unchanged" = "0" ]; then
+      echo "$cur has own changes and is not updated."
+      echo "   Please compare it with $new"
+      return 0
+    fi
+
+    cp -a "$cur" "$cur.bak"
+    echo "$cur has been updated, the previous version is saved as $cur.bak"
+  fi
+
+  cp "$new" "$cur"
+  cp "$new" "$cur.dist"
+}
+
 install_web() {
   if [ ! -f "/storage/browser/addon.cefbrowser/bin/cefbrowser" ]; then
     echo "cefbrowser is missing, install cefbrowser first!"
@@ -139,6 +175,7 @@ install_web() {
          cp -a /storage/cefbrowser/data/database/* /storage/browser/database
       fi
   fi
+  update_user_agent
 
   # install system.d units
   install_unit /storage/browser/addon.cefbrowser/system.d/cefbrowser.service
@@ -265,6 +302,8 @@ install_cefbrowser() {
   if [ -f /storage/browser/addon.cefbrowser/etc/cef-version ]; then
     rm -Rf /storage/browser/addon.cefbrowser/lib
   fi
+
+  update_user_agent
 
   # keep an installed service up to date with the new cefbrowser
   if [ -f /storage/.config/system.d/cefbrowser.service ]; then

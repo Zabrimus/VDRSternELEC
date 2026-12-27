@@ -222,7 +222,7 @@ Now it would be a good time to install the KODI addons of your choice. E.g. ```s
 Now it's time to run the install script ```install.sh``` from within the console (e.g. via ssh):
 ```
 # install.sh
-Usage: /usr/local/bin/install.sh [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)]
+Usage: /usr/local/bin/install.sh [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)] [-a (url|file)] [-j]
 
 -i       : Extracts the default configuration into directory /storage/.config/vdropt-sample and copy the sample folder to /storage/.config/vdropt if it does not exists.
 -C       : Use with care! All configuration entries of vdropt will be copied to vdropt-sample. And then all entries of vdropt-sample will be copied to vdropt.
@@ -235,6 +235,8 @@ Usage: /usr/local/bin/install.sh [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url
 -R (url) : install/update CEF runtime for cefbrowser (located at url or in /storage/.update/addon-cefruntime.zip)
 -p (url) : install/update private configs (located at url or in /storage/.update/ve-private-conf.zip)
 -l (url) : install/update channel logos (located at url or in /storage/.update/channellogos.tar.gz)
+-a (url|file) : install/update and enable a Kodi addon (zip located at url or file, or all zips in /storage/.update/kodi-addons). Kodi is started if necessary, VDR is interrupted meanwhile.
+-j       : install the Kodi repository of Kodinerds, the Joyn addon and Widevine (plays Joyn for some seconds). Kodi is started if necessary, VDR is interrupted meanwhile.
 ```
 If you are at the first boot, the minimum you have to do is running the script with the ```-i``` option, which will copy the default configuration to the right place. If you also want, that VDR will start as default, these are the commands of your choice:
 ```
@@ -283,6 +285,29 @@ Thanks to Dr. Seltsam @ vdr-portal.de
 
 ### Channel logos
 ```/storage/channellogos/logos(Light|Dark)``` contain the channel logos. The channellogos can be built with ```-addon channellogos``` and installed with ```install.sh -l```.
+
+### Kodi addons
+```install.sh -a``` installs or updates Kodi addons and enables them without any confirmation in Kodi:
+```
+install.sh -a https://example.com/plugin.video.sample-1.0.0.zip
+install.sh -a /storage/downloads/plugin.video.sample-1.0.0.zip
+install.sh -a
+```
+Without a parameter all zip files in ```/storage/.update/kodi-addons``` are installed and deleted afterwards.
+If Kodi is not running, it is started. A running VDR is stopped before (or only detached, if ```SWITCH_VDR_SCRIPT``` is set) and started again at the end.
+In Kodi *Services -> Control -> Allow remote control from applications on this system* has to be enabled (this is the default).
+Required addons are not downloaded automatically, but the script tells which ones are missing.
+
+### Joyn
+```install.sh -j``` installs everything which is needed to play Joyn in Kodi:
+1. the addon repository of [Kodinerds](https://repo.kodinerds.net)
+2. the addon Joyn from this repository including its dependencies
+3. Widevine, by playing a live channel of Joyn for some seconds
+
+Kodi is started and VDR is interrupted in the same way as for ```install.sh -a```. A Joyn account is not needed.
+The script asks once, if you accept the license of Widevine. If not, Kodi shows the license and you have to answer the questions there.
+On 32 bit ARM systems a Chrome OS image has to be downloaded to get Widevine, this needs some time and free space in ```/storage```.
+The script can be started again at any time, finished steps are skipped.
 
 ### VDR specific configuration
 After basic configuration is done you probably need to adapt VDR's conf files.  

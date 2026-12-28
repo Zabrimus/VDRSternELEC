@@ -1,0 +1,41 @@
+--- a/src/audioconverter.cpp
++++ b/src/audioconverter.cpp
+@@ -88,6 +88,38 @@
+     audio_object_type = ConvertAudioCodecProfile((int)stream->m_codecProfile);
+     frequency_index = ConvertRate((int)stream->m_SampleRate);
+     channel_config = stream->m_Channels == 8 ? 7 : stream->m_Channels;
++
++    // HE-AAC: the ADTS header needs the sample rate and the channels of the AAC core, the
++    // stream tells the ones of the output (the double rate, HE-AAC v2 also stereo instead
++    // of mono). The AudioSpecificConfig (ISO 14496-3) starts with the values of the core:
++    // 5 bits object type, 4 bits frequency index, 4 bits channel configuration.
++    const int kProfileHE = CodecProfileLTP + 1;
++    const int kProfileHEv2 = CodecProfileLTP + 2;
++    bool found = false;
++
++    if (stream->m_ExtraData && stream->m_ExtraSize >= 2) {
++        const uint8_t *asc = stream->m_ExtraData;
++        int object_type = asc[0] >> 3;
++        int frequency = ((asc[0] & 0x07) << 1) | (asc[1] >> 7);
++        int channels = (asc[1] >> 3) & 0x0f;
++
++        // 2: AAC LC, 5: SBR (HE-AAC), 29: PS (HE-AAC v2)
++        if ((object_type == 2 || object_type == 5 || object_type == 29) && frequency < 13 && channels >= 1 && channels <= 7) {
++            audio_object_type = 2;
++            frequency_index = frequency;
++            channel_config = channels;
++            found = true;
++        }
++    }
++
++    if (!found && ((int)stream->m_codecProfile == kProfileHE || (int)stream->m_codecProfile == kProfileHEv2)) {
++        audio_object_type = 2;
++        frequency_index = ConvertRate((int)stream->m_SampleRate / 2);
++        if ((int)stream->m_codecProfile == kProfileHEv2) {
++            channel_config = 1;
++        }
++    }
++
+     printf("Audio Channels %d\n",channel_config);
+     return true;
+ }

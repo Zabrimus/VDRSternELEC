@@ -1,0 +1,50 @@
+--- a/src/streamplayer.cpp
++++ b/src/streamplayer.cpp
+@@ -11,6 +11,7 @@
+ #include <netdb.h> 
+ #include <fcntl.h>
+ #include <thread>
++#include <deque>
+ 
+ #include "mpegts/mpegts_muxer.h"
+ #include "circular_buffer.hpp"
+@@ -297,11 +298,21 @@
+             h->PosTime(startPosition * 1000);
+ 
+         mpegts::EsFrame esFrame;
++
++        // The video is sent after the first audio packet. Keep its packets until then:
++        // the first one is the key frame, without it the decoder has to wait for the
++        // next one.
++        std::deque<struct DEMUX_PACKET*> waitingVideo;
+         
+         do {
+             
+             // Read Stream Packet
+-            demux = h->DemuxRead();
++            if (audioseen && !waitingVideo.empty()) {
++                demux = waitingVideo.front();
++                waitingVideo.pop_front();
++            } else {
++                demux = h->DemuxRead();
++            }
+                         
+             if (demux) {
+ 
+@@ -316,7 +327,15 @@
+                 }
+                 else if (h->GetType(demux->iStreamId) == INPUTSTREAM_TYPE_VIDEO) {
+                     videoseen = true;
+-                    if (audioseen || m_to_annexb == false) {
++                    if (!audioseen && m_to_annexb) {
++                        waitingVideo.push_back(demux);
++                        if (waitingVideo.size() >= 250) {
++                            // there is no audio
++                            audioseen = true;
++                        }
++                        continue;
++                    }
++                    {
+                         //mpegts::EsFrame esFrame;
+                         if (m_to_annexb) {
+                             CBitstreamConverter(demux->pData,demux->iSize);

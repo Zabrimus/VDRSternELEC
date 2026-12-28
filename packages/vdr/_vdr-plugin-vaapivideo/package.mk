@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-vaapivideo"
-PKG_VERSION="20eabd4ea752aa67e433f82917ddd40dfbb9361c"
-PKG_SHA256="de0cc46f3b3ea90da9c74ae38726b9fd72dbd2ba8aac11734e87f9a3908c1d0c"
+PKG_VERSION="cb2837509d373835678a30b58b96643159f5e95e"
+PKG_SHA256="9b307af4457ef3f5b7f366256978456ef0b52f4549ae07ce7da2ebb77ac78fee"
 PKG_LICENSE="AGPLv3"
 PKG_SITE="https://github.com/dnehring7/vdr-plugin-vaapivideo"
 PKG_URL="https://github.com/dnehring7/vdr-plugin-vaapivideo/archive/${PKG_VERSION}.zip"

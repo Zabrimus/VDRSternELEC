@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-skin-anthra-fst"
-PKG_VERSION="7aee1603acef815e4dd16325751e6ea4d5637dd8"
-PKG_SHA256="6a08f0bba5114a44fc74b6b8a442be7b71b05f44d48d67d15b1daf8baf07ce54"
+PKG_VERSION="4171f659fad88e221abeaba0b5efe30d7c0dcce2"
+PKG_SHA256="e2b8d89d7db1cd91f0c14418c4d9594c99b8654b08c1ca1e991b957e2b030285"
 PKG_LICENSE="GPL2"
 PKG_SITE="https://github.com/unf/vdr-skin-anthra-fst"
 PKG_URL="https://github.com/unf/vdr-skin-anthra-fst/archive/${PKG_VERSION}.zip"

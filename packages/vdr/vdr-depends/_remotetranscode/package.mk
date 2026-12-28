@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_remotetranscode"
-PKG_VERSION="57170d17d327db539b2f29bc0d5790d1006808c6"
-PKG_SHA256="af335adb6e7a3ddf2fb6c5f693f98a24f5ca5a9f208fb13982fc595507063b0a"
+PKG_VERSION="2f6c86ddb661bf6050aeee9fe376e02b8709fc57"
+PKG_SHA256="36dbc669dc7d75db53bbc6bb673c9908c487bb102d07db29a6df67c7398c423c"
 PKG_LICENSE="unknown"
 PKG_SITE="https://github.com/Zabrimus/remotetranscode"
 PKG_URL="https://github.com/Zabrimus/remotetranscode/archive/${PKG_VERSION}.zip"

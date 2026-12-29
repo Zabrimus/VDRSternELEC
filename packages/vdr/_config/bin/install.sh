@@ -10,7 +10,7 @@ TMP_DIR="/storage/.cache/install.tmp"
 
 usage() {
   cat << EOF >&2
-Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)] [-a (url|file)] [-j]
+Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)] [-a (url|file)] [-j] [-P (url|file)]
 
 -i       : Extracts the default configuration into directory /storage/.config/vdropt-sample and copy the sample folder to /storage/.config/vdropt if it does not exists.
 -C       : Use with care! All configuration entries of vdropt will be copied to vdropt-sample. And then all entries of vdropt-sample will be copied to vdropt.
@@ -25,6 +25,7 @@ Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-
 -l (url) : install/update channel logos (located at url or in /storage/.update/channellogos.tar.gz)
 -a (url|file) : install/update and enable a Kodi addon (zip located at url or file, or all zips in /storage/.update/kodi-addons). Kodi is started if necessary, VDR is interrupted meanwhile.
 -j       : install the Kodi repository of Kodinerds, the Joyn addon and Widevine (plays Joyn for some seconds). Kodi is started if necessary, VDR is interrupted meanwhile.
+-P (url|file) : install the Kodi repository of Sandmann79, the addon Amazon VOD (Prime Video) and Widevine. With url or file this version of the addon is installed afterwards, e.g. a beta. Kodi is started if necessary, VDR is interrupted meanwhile.
 EOF
   exit 1
 }
@@ -412,7 +413,7 @@ install_private() {
   fi
 }
 
-# Helper for install_kodi_addons and install_joyn, talks to the JSON-RPC interface of the running Kodi.
+# Helper for install_kodi_addons, install_joyn and install_prime, talks to the JSON-RPC interface of the running Kodi.
 #   ping                 : check that Kodi can be reached and its user interface is ready
 #   info DIR             : print "id version" of the unpacked addon in DIR
 #   missing DIR          : print the required addons of the addon in DIR, which are not installed
@@ -421,6 +422,7 @@ install_private() {
 #   install ID           : install the addon and its dependencies from the repositories known by Kodi
 #   widevine yes|no      : play a live channel of Joyn until Widevine is installed. With "yes" the
 #                          questions of the Widevine installer are answered with yes.
+#   cdm yes|no           : the same with the installer of Widevine alone, without a video
 kodi_addon() {
   python3 - "$@" << 'EOF'
 import json, os, re, socket, subprocess, sys, time
@@ -460,7 +462,7 @@ def enabled(addon):
 def builtin(action):
     subprocess.run(["kodi-send", "--action=" + action], stdout=subprocess.DEVNULL, check=True)
 
-YESNO, OK = 10100, 12002
+YESNO, OK, PROGRESS = 10100, 12002, 10101
 
 def plain(text):
     # without formatting like [B], [CR] and [COLOR red]
@@ -519,12 +521,43 @@ def install(addon):
 CDM = "/storage/.kodi/cdm/libwidevinecdm.so"
 JOYN = "plugin://plugin.video.joyn/"
 
-def widevine(accept):
+def needed():
     # otherwise the addon only shows a message, that they are disabled
     for i in ("inputstream.adaptive", "script.module.inputstreamhelper"):
         if not enabled(i) and not enable(i, True):
             print(i + " is missing")
             return False
+    return True
+
+def cdm(accept):
+    if not needed():
+        return False
+
+    builtin("RunScript(script.module.inputstreamhelper,widevine_install)")
+
+    # The installer has no result. It has ended, if it doesn't show a question or its progress anymore.
+    seen = set()
+    end = time.monotonic() + 3600
+    active = time.monotonic()
+    while time.monotonic() < end:
+        window, _ = answer("Widevine" if accept else "", seen)
+        if window == OK:
+            # each error is shown in such a dialog
+            return False
+        if window in (YESNO, PROGRESS):
+            active = time.monotonic()
+        elif time.monotonic() - active > (5 if os.path.isfile(CDM) else 60):
+            break
+        time.sleep(1)
+
+    if not os.path.isfile(CDM):
+        return False
+    print("Widevine has been installed")
+    return True
+
+def widevine(accept):
+    if not needed():
+        return False
 
     if rpc("Player.GetActivePlayers")["result"]:
         print("Kodi is playing, stop it first")
@@ -611,6 +644,9 @@ def main(cmd, *args):
 
     if cmd == "install":
         return install(args[0])
+
+    if cmd == "cdm":
+        return cdm(args[0] == "yes")
 
     if cmd == "widevine":
         return widevine(args[0] == "yes")
@@ -813,38 +849,44 @@ install_kodi_addons() {
   fi
 }
 
-# Install the repository of Kodinerds, the addon Joyn and Widevine. Finished steps are skipped.
-install_joyn() {
-  repo_url="https://repo.kodinerds.net/addons"
+# Install and enable the addon repository $1. $2 is the directory, which contains its addons.xml.
+install_repository() {
+  # Kodi updates the repository itself after the first installation
+  if [ -d "/storage/.kodi/addons/$1" ]; then
+    if ! kodi_addon install "$1"; then
+      echo "$1 can't be enabled"
+      exit 1
+    fi
+  else
+    version="$(wget -q -O - "$2/addons.xml" | sed -n "s/.*<addon id=\"$1\".* version=\"\([^\"]*\)\".*/\1/p")"
+    if [ -z "$version" ]; then
+      echo "Error reading $2/addons.xml"
+      exit 1
+    fi
+    install_kodi_addons "$2/$1/$1-${version}.zip"
+  fi
+}
 
-  # Widevine is proprietary, so its license is not accepted without asking
-  accept="no"
+# Widevine is proprietary, so its license is not accepted without asking. $1 is the addon, which
+# needs it. The answer is stored in ACCEPT_WIDEVINE.
+ask_widevine() {
+  ACCEPT_WIDEVINE="no"
   if [ ! -f /storage/.kodi/cdm/libwidevinecdm.so ]; then
-    echo "Joyn needs Widevine, a proprietary software of Google with its own license (EULA)."
+    echo "$1 needs Widevine, a proprietary software of Google with its own license (EULA)."
     printf "Accept the license and install Widevine without questions in Kodi? Otherwise Kodi shows the license and asks. [y/N] "
     read -r reply
     echo
     case "$reply" in
-      [yYjJ]*) accept="yes";;
+      [yYjJ]*) ACCEPT_WIDEVINE="yes";;
     esac
   fi
+}
 
+# Install the repository of Kodinerds, the addon Joyn and Widevine. Finished steps are skipped.
+install_joyn() {
+  ask_widevine "Joyn"
   start_kodi
-
-  # Kodi updates the repository itself after the first installation
-  if [ -d /storage/.kodi/addons/repository.kodinerds ]; then
-    if ! kodi_addon install repository.kodinerds; then
-      echo "repository.kodinerds can't be enabled"
-      exit 1
-    fi
-  else
-    version="$(wget -q -O - "${repo_url}/addons.xml" | sed -n 's/.*<addon id="repository\.kodinerds".* version="\([^"]*\)".*/\1/p')"
-    if [ -z "$version" ]; then
-      echo "Error reading ${repo_url}/addons.xml"
-      exit 1
-    fi
-    install_kodi_addons "${repo_url}/repository.kodinerds/repository.kodinerds-${version}.zip"
-  fi
+  install_repository repository.kodinerds "https://repo.kodinerds.net/addons"
 
   echo "Install Joyn"
   if ! kodi_addon install plugin.video.joyn; then
@@ -859,10 +901,52 @@ install_joyn() {
   fi
 
   echo "Install Widevine, this could take a while"
-  if ! kodi_addon widevine "$accept"; then
+  if ! kodi_addon widevine "$ACCEPT_WIDEVINE"; then
     echo "Joyn could not be tested. Play a video with Joyn in Kodi, this installs Widevine if it is still missing."
     exit 1
   fi
+}
+
+# Install the repository of Sandmann79, the addon Amazon VOD and Widevine. Finished steps are
+# skipped. $1 is the url or file of another version of the addon, it is installed afterwards.
+install_prime() {
+  ask_widevine "Amazon VOD"
+  start_kodi
+
+  # the same repository exists with two names
+  if [ -d /storage/.kodi/addons/repository.sandmann79-py3.plugins ]; then
+    repo="repository.sandmann79-py3.plugins"
+  else
+    repo="repository.sandmann79.plugins"
+  fi
+  install_repository "$repo" "https://raw.githubusercontent.com/Sandmann79/xbmc/master/packages"
+
+  # the addon needs inputstream.adaptive, but doesn't require it
+  echo "Install Amazon VOD"
+  for id in inputstream.adaptive plugin.video.amazon-test; do
+    if ! kodi_addon install "$id"; then
+      echo "Amazon VOD can't be installed"
+      exit 1
+    fi
+  done
+  echo "Amazon VOD has been installed and enabled"
+
+  # the dependencies are there now
+  if [ -n "$1" ]; then
+    install_kodi_addons "$1"
+  fi
+
+  if [ -f /storage/.kodi/cdm/libwidevinecdm.so ]; then
+    echo "Widevine is already installed"
+  else
+    echo "Install Widevine, this could take a while"
+    if ! kodi_addon cdm "$ACCEPT_WIDEVINE"; then
+      echo "Widevine is not installed. Play a video with Amazon VOD in Kodi, this installs it."
+      exit 1
+    fi
+  fi
+
+  echo "Start Amazon VOD in Kodi and sign in with your Amazon account, if you haven't done this yet."
 }
 
 install_copy() {
@@ -904,7 +988,7 @@ if [ "$#" = "0" ]; then
     usage
 fi
 
-# Options are handled in the given order. The url of -c, -R, -p, -l and -a is
+# Options are handled in the given order. The url of -c, -R, -p, -l, -a and -P is
 # optional, an argument starting with "-" is the next option.
 while [ "$#" -gt 0 ]; do
   case $1 in
@@ -916,7 +1000,7 @@ while [ "$#" -gt 0 ]; do
     -w) install_web;;
     -v) install_vtuner;;
     -j) install_joyn;;
-    -c|-R|-p|-l|-a)
+    -c|-R|-p|-l|-a|-P)
         opt=$1
         url=""
         case $2 in
@@ -930,6 +1014,7 @@ while [ "$#" -gt 0 ]; do
           -p) install_private "$url";;
           -l) install_channellogos "$url";;
           -a) install_kodi_addons "$url";;
+          -P) install_prime "$url";;
         esac
         ;;
     *) usage;;

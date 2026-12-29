@@ -10,7 +10,7 @@ TMP_DIR="/storage/.cache/install.tmp"
 
 usage() {
   cat << EOF >&2
-Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)] [-a (url|file)] [-j] [-P (url|file)]
+Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-p (url)] [-l (url)] [-a (url|file)] [-j] [-P (url|file)] [-L joyn|prime]
 
 -i       : Extracts the default configuration into directory /storage/.config/vdropt-sample and copy the sample folder to /storage/.config/vdropt if it does not exists.
 -C       : Use with care! All configuration entries of vdropt will be copied to vdropt-sample. And then all entries of vdropt-sample will be copied to vdropt.
@@ -26,6 +26,8 @@ Usage: $PROGNAME [-i] [-C] [-b kodi|vdr] [-T] [-w] [-v] [-c (url)] [-R (url)] [-
 -a (url|file) : install/update and enable a Kodi addon (zip located at url or file, or all zips in /storage/.update/kodi-addons). Kodi is started if necessary, VDR is interrupted meanwhile.
 -j       : install the Kodi repository of Kodinerds, the Joyn addon and Widevine (plays Joyn for some seconds). Kodi is started if necessary, VDR is interrupted meanwhile.
 -P (url|file) : install the Kodi repository of Sandmann79, the addon Amazon VOD (Prime Video) and Widevine. With url or file this version of the addon is installed afterwards, e.g. a beta. Kodi is started if necessary, VDR is interrupted meanwhile.
+-L joyn  : sign in to the Joyn addon, asks for email and password. Kodi is started if necessary, VDR is interrupted meanwhile.
+-L prime : sign in to the addon Amazon VOD (beta) with a browser, e.g. of a smartphone. Kodi is started if necessary, VDR is interrupted meanwhile.
 EOF
   exit 1
 }
@@ -413,7 +415,7 @@ install_private() {
   fi
 }
 
-# Helper for install_kodi_addons, install_joyn and install_prime, talks to the JSON-RPC interface of the running Kodi.
+# Helper for install_kodi_addons, install_joyn, install_prime and login, talks to the JSON-RPC interface of the running Kodi.
 #   ping                 : check that Kodi can be reached and its user interface is ready
 #   info DIR             : print "id version" of the unpacked addon in DIR
 #   missing DIR          : print the required addons of the addon in DIR, which are not installed
@@ -424,9 +426,10 @@ install_private() {
 #   widevine yes|no      : play a live channel of Joyn until Widevine is installed. With "yes" the
 #                          questions of the Widevine installer are answered with yes.
 #   cdm yes|no           : the same with the installer of Widevine alone, without a video
+#   login joyn|prime     : fill the dialogs of the addon to sign in
 kodi_addon() {
   python3 - "$@" << 'EOF'
-import json, os, re, socket, struct, sys, time
+import getpass, json, os, re, socket, struct, sys, time
 import xml.etree.ElementTree as ET
 
 def rpc(method, **params):
@@ -614,6 +617,181 @@ def widevine(accept):
     print("Joyn can't be played, see the log of Kodi")
     return False
 
+KEYBOARD, SELECT, ADDON = 10103, 12000, 13000
+
+def is_open(window):
+    # a dialog of an addon, the own windows of the addons start with ADDON
+    return window in (KEYBOARD, SELECT, YESNO, OK, PROGRESS) or ADDON <= window < ADDON + 100
+
+def wait(condition, seconds):
+    """Return the first true result of condition or None"""
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        result = condition()
+        if result:
+            return result
+        time.sleep(0.5)
+
+def wait_window(windows, seconds):
+    return wait(lambda: next((w for w in [dialog()[0]] if w in windows), None), seconds)
+
+def close(window):
+    if window == OK:
+        builtin("SendClick(%d,11)" % OK)
+    elif window == YESNO:
+        builtin("SendClick(%d,10)" % YESNO)
+    else:
+        rpc("Input.Back")
+
+def close_all():
+    # closing a dialog may open the next one, e.g. "continue without an account?"
+    for _ in range(5):
+        window = wait(lambda: next((w for w in [dialog()[0]] if is_open(w)), None), 3)
+        if not window:
+            break
+        close(window)
+        time.sleep(1)
+
+def ask(prompt, function, valid, hint):
+    while True:
+        text = function(prompt)
+        if valid(text):
+            return text
+        print(hint)
+
+def ask_text(prompt):
+    # stdin is this program
+    with open("/dev/tty") as tty:
+        print(prompt, end="", flush=True)
+        line = tty.readline()
+    if not line:
+        raise EOFError
+    return line.strip()
+
+def login_joyn():
+    builtin("RunPlugin(%s?mode=login)" % JOYN)
+    window = wait_window((KEYBOARD, OK), 60)
+    if window == OK:
+        print("Already signed in: " + dialog()[1])
+        return True
+    if not window:
+        print("The addon doesn't ask for the account, see Kodi")
+        return False
+
+    def heading():
+        return rpc("XBMC.GetInfoLabels", labels=["Control.GetLabel(311)"])["result"]["Control.GetLabel(311)"]
+
+    # The addon asks again and again, if it doesn't accept the input: the same checks
+    email = ask("Email address of the Joyn account: ", ask_text,
+                lambda t: re.fullmatch(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9.-]+", t), "This is not an email address")
+    password = ask("Password (not shown): ", getpass.getpass,
+                   lambda t: len(t) >= 6, "The password has at least 6 characters")
+
+    # Send it only to the question it belongs to
+    first = heading()
+    if dialog()[0] != KEYBOARD:
+        print("The dialog in Kodi has been closed")
+        return False
+    rpc("Input.SendText", text=email, done=True)
+    if not wait(lambda: dialog()[0] == KEYBOARD and heading() not in ("", first), 20):
+        print("The addon doesn't ask for the password")
+        return False
+    rpc("Input.SendText", text=password, done=True)
+
+    print("Sign in ...", flush=True)
+    window = wait_window((OK, YESNO), 120)
+    if window:
+        print("Kodi shows: " + dialog()[1])
+    else:
+        print("The addon doesn't answer, see the log of Kodi")
+    return window == OK
+
+AMAZON = "/storage/.kodi/userdata/addon_data/plugin.video.amazon-test/config/accounts.lst"
+
+def login_prime():
+    if not os.path.isfile("/storage/.kodi/addons/plugin.video.amazon-test/resources/lib/qrcode.py"):
+        print("This version of the addon can't sign in with a browser. Install the beta version, see README,")
+        print("or start Amazon VOD in Kodi and sign in there.")
+        return False
+
+    def accounts():
+        try:
+            with open(AMAZON) as f:
+                return f.read().strip()
+        except FileNotFoundError:
+            return ""
+
+    before = accounts()
+    if before not in ("", "[]"):
+        print("Already signed in. Use the settings of Amazon VOD in Kodi to sign out.")
+        return True
+
+    def url():
+        # the numbers of the controls are not fixed
+        labels = ["Control.GetLabel(%d)" % i for i in range(3000, 3030)]
+        text = " ".join(rpc("XBMC.GetInfoLabels", labels=labels)["result"].values())
+        found = re.search(r"http://[^\s\[\]]+", text)
+        return found and found.group()
+
+    builtin("RunPlugin(plugin://plugin.video.amazon-test/?mode=LogIn)")
+    window = wait_window((SELECT, OK), 60)
+    if window == SELECT:
+        # the first entry: QR code / web browser
+        rpc("Input.Select")
+        address = wait(url, 30)
+    if window != SELECT or not address:
+        print("The addon doesn't show the QR code. " + dialog()[1])
+        return False
+
+    print()
+    print("Open this address in a browser in the same network, e.g. of a smartphone or a PC:")
+    print("   " + address)
+    print("or scan the QR code on the TV. Sign in there and follow the instructions of the page.")
+    print("Waiting for at most 15 minutes, Ctrl-C cancels it ...", flush=True)
+
+    # The addon has ended, if nothing is shown anymore. It needs some time to register the device.
+    end = time.monotonic() + 900
+    active = time.monotonic()
+    while time.monotonic() < end and time.monotonic() - active < 45:
+        window, text = dialog()
+        if window == OK:
+            print("Kodi shows: " + text)
+            close(OK)
+            # the account is saved afterwards
+            if wait(lambda: accounts() not in ("", "[]", before), 10):
+                return True
+            # an error, but after a wrong code the addon asks for it again
+            if not is_open(dialog()[0]):
+                return False
+            active = time.monotonic()
+        elif is_open(window):
+            active = time.monotonic()
+        elif accounts() not in ("", "[]", before):
+            return True
+        time.sleep(1)
+    return False
+
+def login(name):
+    addon = {"joyn": "plugin.video.joyn", "prime": "plugin.video.amazon-test"}[name]
+    if not enabled(addon):
+        print("The addon is not installed, use install.sh %s first" % {"joyn": "-j", "prime": "-P"}[name])
+        return False
+    if rpc("Player.GetActivePlayers")["result"]:
+        print("Kodi is playing, stop it first")
+        return False
+    # an open dialog would get the input
+    if is_open(dialog()[0]):
+        print("A dialog is open in Kodi, close it first")
+        return False
+
+    try:
+        return {"joyn": login_joyn, "prime": login_prime}[name]()
+    except (KeyboardInterrupt, EOFError):
+        print("\nCancelled")
+        return False
+    finally:
+        close_all()
+
 def main(cmd, *args):
     if cmd == "ping":
         # not before the user interface is there, 0: no window
@@ -662,6 +840,9 @@ def main(cmd, *args):
 
     if cmd == "widevine":
         return widevine(args[0] == "yes")
+
+    if cmd == "login":
+        return login(args[0])
     return False
 
 try:
@@ -958,7 +1139,29 @@ install_prime() {
     fi
   fi
 
-  echo "Start Amazon VOD in Kodi and sign in with your Amazon account, if you haven't done this yet."
+  echo "Sign in with your Amazon account in Kodi or with install.sh -L prime, if you haven't done this yet."
+}
+
+# Sign in to an addon, $1 is joyn or prime. Email and password are neither parameters nor saved here.
+login_addon() {
+  case $1 in
+    joyn) name="Joyn";;
+    prime) name="Amazon VOD";;
+    *) usage;;
+  esac
+
+  # sh would exit without the parentheses
+  if ! ( : < /dev/tty ) 2>/dev/null; then
+    echo "A terminal is needed to sign in, e.g. ssh -t"
+    exit 1
+  fi
+
+  start_kodi
+  if ! kodi_addon login "$1"; then
+    echo "Not signed in to ${name}"
+    exit 1
+  fi
+  echo "Signed in to ${name}"
 }
 
 install_copy() {
@@ -1012,6 +1215,8 @@ while [ "$#" -gt 0 ]; do
     -w) install_web;;
     -v) install_vtuner;;
     -j) install_joyn;;
+    -L) shift
+        login_addon "$1";;
     -c|-R|-p|-l|-a|-P)
         opt=$1
         url=""

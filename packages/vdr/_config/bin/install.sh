@@ -230,6 +230,29 @@ check_cefruntime() {
   return 0
 }
 
+# Stop a running cefbrowser, its files can't be replaced while it is used.
+stop_cefbrowser() {
+  # activating: systemd tries to start it again and again, e.g. without runtime
+  case "$(systemctl is-active cefbrowser.service)" in
+    active|activating)
+      echo "Stop cefbrowser"
+      systemctl stop cefbrowser.service
+      CEFBROWSER_STOPPED=1;;
+  esac
+}
+
+# Start cefbrowser again, if it has been stopped by stop_cefbrowser. Without the matching
+# runtime it stays stopped until install_cefruntime.
+start_cefbrowser() {
+  check_cefruntime || return 1
+
+  if [ -n "${CEFBROWSER_STOPPED}" ]; then
+    echo "Start cefbrowser"
+    systemctl start cefbrowser.service
+    CEFBROWSER_STOPPED=""
+  fi
+}
+
 install_cefruntime() {
   rm -Rf "${TMP_DIR}"
   mkdir -p "${TMP_DIR}"
@@ -261,7 +284,7 @@ install_cefruntime() {
   echo "Unzip addon-cefruntime.zip"
   unzip -o "${TMP_DIR}/addon-cefruntime.zip"
 
-  check_cefruntime
+  start_cefbrowser
 }
 
 install_cefbrowser() {
@@ -292,6 +315,7 @@ install_cefbrowser() {
 
   # unzip addon-cefbrowser.zip
   if [ -e "${TMP_DIR}/addon-cefbrowser.zip" ]; then
+    stop_cefbrowser
     cd /storage/browser
     echo "Unzip addon-cefbrowser.zip"
     unzip -o "${TMP_DIR}/addon-cefbrowser.zip"
@@ -313,7 +337,7 @@ install_cefbrowser() {
     systemctl daemon-reload
   fi
 
-  check_cefruntime
+  start_cefbrowser
 }
 
 install_channellogos() {
@@ -874,6 +898,7 @@ boot() {
 }
 
 KODI_READY=""
+CEFBROWSER_STOPPED=""
 
 if [ "$#" = "0" ]; then
     usage

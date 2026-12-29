@@ -520,6 +520,7 @@ Single values replace the ones of the service, lists like ```Environment``` or `
   install.sh -c
   systemctl restart cefbrowser
   ```
+  ```install.sh -c``` stops a running cefbrowser before the update and starts it again afterwards, so the restart is only necessary, if the runtime has been installed later.
   ```install.sh -c``` tells if the CEF runtime is missing, the service doesn't start without it (```journalctl -u cefbrowser``` shows the version).
   The directory of the old CEF runtime in ```/storage/browser/addon.cefruntime``` can be deleted afterwards.
 - Coming from an older cefbrowser with the CEF runtime included, run ```install.sh -w``` once after the update.

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_cef"
-PKG_VERSION="126.2.7"
+PKG_VERSION="158.0.7"
 PKG_LICENSE="unknown"
 PKG_SITE="https://cef-builds.spotifycdn.com/"
 PKG_URL=""
@@ -13,9 +13,9 @@ PKG_BUILD_FLAGS="+speed -sysroot"
 makeinstall_target() {
   CEF_DIR="${PKG_BUILD}/../../../../cef"
   CEF_URL="https://cef-builds.spotifycdn.com/"
-  CEF_FILE_X86="cef_binary_126.2.7%2Bg300bb05%2Bchromium-126.0.6478.115_linux64_minimal.tar.bz2"
-  CEF_FILE_ARM64="cef_binary_126.2.7%2Bg300bb05%2Bchromium-126.0.6478.115_linuxarm64_minimal.tar.bz2"
-  CEF_FILE_ARM="cef_binary_126.2.7%2Bg300bb05%2Bchromium-126.0.6478.115_linuxarm_minimal.tar.bz2"
+  CEF_FILE_X86="cef_binary_158.0.7%2Bg8900448%2Bchromium-158.0.8127.108_linux64_minimal.tar.bz2"
+  CEF_FILE_ARM64="cef_binary_158.0.7%2Bg8900448%2Bchromium-158.0.8127.108_linuxarm64_minimal.tar.bz2"
+  CEF_FILE_ARM="cef_binary_158.0.7%2Bg8900448%2Bchromium-158.0.8127.108_linuxarm_minimal.tar.bz2"
 
   case "${ARCH}" in
     arm)     CEF_FILE=${CEF_FILE_ARM};;

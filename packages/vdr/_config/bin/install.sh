@@ -420,6 +420,7 @@ install_private() {
 #   info DIR             : print "id version" of the unpacked addon in DIR
 #   missing DIR          : print the required addons of the addon in DIR, which are not installed
 #   disable ID           : disable the addon, if it is installed and enabled
+#   scan                 : let Kodi search for new addons in its directory
 #   activate ID VERSION  : wait until Kodi knows this version of the addon and enable it
 #   install ID           : install the addon and its dependencies from the repositories known by Kodi
 #   widevine yes|no      : play a live channel of Joyn until Widevine is installed. With "yes" the
@@ -428,7 +429,7 @@ install_private() {
 #   login joyn|prime     : fill the dialogs of the addon to sign in
 kodi_addon() {
   python3 - "$@" << 'EOF'
-import getpass, json, os, re, socket, subprocess, sys, time
+import getpass, json, os, re, socket, struct, sys, time
 import xml.etree.ElementTree as ET
 
 def rpc(method, **params):
@@ -463,7 +464,14 @@ def enabled(addon):
     return bool(addon and addon["enabled"])
 
 def builtin(action):
-    subprocess.run(["kodi-send", "--action=" + action], stdout=subprocess.DEVNULL, check=True)
+    # The same as kodi-send, which can't be used on all systems: its Python module may be missing.
+    # Packets of the EventServer: HELO, ACTION (1: built-in function) and BYE
+    uid = int(time.time())
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        s.connect(("127.0.0.1", 9777))
+        for kind, data in ((1, b"install.sh\0\0" + bytes(10)), (10, b"\1" + action.encode() + b"\0"), (2, b"")):
+            s.send(b"XBMC\2\0" + struct.pack(">HIIHI", kind, 1, 1, len(data), uid) + bytes(10) + data)
+            time.sleep(0.1)
 
 YESNO, OK, PROGRESS = 10100, 12002, 10101
 
@@ -812,6 +820,10 @@ def main(cmd, *args):
         addon = details(args[0])
         return not addon or not addon["enabled"] or enable(args[0], False)
 
+    if cmd == "scan":
+        builtin("UpdateLocalAddons")
+        return True
+
     if cmd == "activate":
         for _ in range(30):
             addon = details(args[0])
@@ -835,7 +847,7 @@ def main(cmd, *args):
 
 try:
     sys.exit(0 if main(*sys.argv[1:]) else 1)
-except (OSError, KeyError, subprocess.CalledProcessError, ET.ParseError) as e:
+except (OSError, KeyError, ET.ParseError) as e:
     print(e, file=sys.stderr)
     sys.exit(1)
 EOF
@@ -1004,7 +1016,7 @@ install_kodi_addons() {
   # let Kodi search for new addons and enable them. This is done after all
   # addons are unpacked, because they could depend on each other.
   if [ -n "${ADDON_IDS}" ]; then
-    kodi-send --action="UpdateLocalAddons" > /dev/null
+    kodi_addon scan
   fi
 
   for id in ${ADDON_IDS}; do

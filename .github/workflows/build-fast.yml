@@ -538,7 +538,22 @@ jobs:
           
           TITLE="${{ inputs.target }}, ${RELEASETYPE}"
 
-          gh release create "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}-${{ inputs.target }}-${RELEASETYPE}" -R ${{ github.repository }} -F release_notes --title "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }} (${TITLE})" --draft
+          # Find the next free number for this target. Drafts have no git tag, therefore check releases and tags.
+          RELEASE_DATE="${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}"
+          RELEASE_DATE="${RELEASE_DATE%.*}"
+          USED_TAGS=$(gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" --jq '.[].tag_name')
+          USED_TAGS="${USED_TAGS}"$'\n'$(gh api --paginate "repos/${{ github.repository }}/git/matching-refs/tags/${RELEASE_DATE}." --jq '.[].ref | sub("^refs/tags/"; "")')
+
+          NUMBER=1
+          while grep -qxF -- "${RELEASE_DATE}.${NUMBER}-${{ inputs.target }}-${RELEASETYPE}" <<< "${USED_TAGS}"; do
+              NUMBER=$((NUMBER + 1))
+          done
+
+          RELEASE_NAME="${RELEASE_DATE}.${NUMBER}"
+          RELEASE_TAG="${RELEASE_NAME}-${{ inputs.target }}-${RELEASETYPE}"
+          echo "Use release tag ${RELEASE_TAG}"
+
+          gh release create "${RELEASE_TAG}" -R ${{ github.repository }} -F release_notes --title "${RELEASE_NAME} (${TITLE})" --draft
         
           echo "-------------------------------"
           echo "Upload addons..."
@@ -547,15 +562,15 @@ jobs:
           # upload addon files
           for i in $(ls build-addon/CoreELEC/target/addons/CE*zip build-addon/CoreELEC/target/addons/CE*tar.gz || echo "notfound"); do
               if [ ! "$i" == "notfound" ]; then
-                  echo "Upload $i in release tag ${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}"
-                  gh release upload "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}-${{ inputs.target }}-${RELEASETYPE}" $i --clobber -R ${{ github.repository }} || true
+                  echo "Upload $i in release tag ${RELEASE_TAG}"
+                  gh release upload "${RELEASE_TAG}" $i --clobber -R ${{ github.repository }} || true
               fi
           done
           
           for i in $(ls build-addon/LibreELEC.tv/target/addons/LE*zip build-addon/LibreELEC.tv/target/addons/LE*tar.gz || echo "notfound"); do
               if [ ! "$i" == "notfound" ]; then
-                  echo "Upload $i in release tag ${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}"
-                  gh release upload "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}-${{ inputs.target }}-${RELEASETYPE}" $i --clobber -R ${{ github.repository }} || true
+                  echo "Upload $i in release tag ${RELEASE_TAG}"
+                  gh release upload "${RELEASE_TAG}" $i --clobber -R ${{ github.repository }} || true
               fi
           done
           
@@ -566,15 +581,15 @@ jobs:
           # upload release files
           for i in $(ls build-artifacts/CoreELEC/target/CE* || echo "notfound"); do
               if [ ! "$i" == "notfound" ]; then
-                  echo "Upload $i in release tag ${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}"
-                  gh release upload "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}-${{ inputs.target }}-${RELEASETYPE}" $i --clobber -R ${{ github.repository }} || true
+                  echo "Upload $i in release tag ${RELEASE_TAG}"
+                  gh release upload "${RELEASE_TAG}" $i --clobber -R ${{ github.repository }} || true
               fi
           done
           
           for i in $(ls build-artifacts/LibreELEC.tv/target/LE* || echo "notfound"); do
               if [ ! "$i" == "notfound" ]; then
-                  echo "Upload $i in release tag ${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}"
-                  gh release upload "${{ needs.prepare.outputs.CURRENT_RELEASE_TAG }}-${{ inputs.target }}-${RELEASETYPE}" $i --clobber -R ${{ github.repository }} || true
+                  echo "Upload $i in release tag ${RELEASE_TAG}"
+                  gh release upload "${RELEASE_TAG}" $i --clobber -R ${{ github.repository }} || true
               fi
           done
         env:

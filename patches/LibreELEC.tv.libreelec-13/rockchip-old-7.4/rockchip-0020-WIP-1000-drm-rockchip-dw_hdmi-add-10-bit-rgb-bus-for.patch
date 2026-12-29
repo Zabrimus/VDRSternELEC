@@ -1,0 +1,183 @@
+From a8e24570969b2f9f491890e493a01e299d554436 Mon Sep 17 00:00:00 2001
+From: Jonas Karlman <jonas@kwiboo.se>
+Date: Fri, 20 Dec 2019 08:12:42 +0000
+Subject: [PATCH 20/59] WIP/1000: drm/rockchip: dw_hdmi: add 10-bit rgb bus
+ format
+
+[ported to 7.4: phy-rockchip-inno-hdmi ignores the bus width now, pass the
+ TMDS character rate with phy_configure() instead. Formats with a rate which is
+ not supported by the phy are skipped]
+---
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+index c8de7ae..cb36ec5 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+@@ -95,6 +95,9 @@ struct rockchip_hdmi_bridge {
+ 	struct rockchip_hdmi *hdmi;
+ };
+ 
++#define to_rockchip_hdmi_bridge(x) \
++	container_of(x, struct rockchip_hdmi_bridge, base)
++
+ static struct rockchip_hdmi *to_rockchip_hdmi(struct drm_encoder *encoder)
+ {
+ 	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+@@ -317,6 +320,43 @@ dw_hdmi_rockchip_mode_valid(struct dw_hdmi *dw_hdmi, void *data,
+ 	return MODE_OK;
+ }
+ 
++static bool is_rgb(u32 format)
++{
++	switch (format) {
++	case MEDIA_BUS_FMT_RGB888_1X24:
++	case MEDIA_BUS_FMT_RGB101010_1X30:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static bool is_10bit(u32 format)
++{
++	switch (format) {
++	case MEDIA_BUS_FMT_RGB101010_1X30:
++		return true;
++	default:
++		return false;
++	}
++}
++
++/* TMDS character rate relative to the pixel clock, 8: equal */
++static int dw_hdmi_rockchip_get_bus_width(u32 format)
++{
++	return is_10bit(format) ? 10 : 8;
++}
++
++/*
++ * The connector of dw-hdmi doesn't use the HDMI state helpers, so
++ * conn_state->hdmi.tmds_char_rate is not set.
++ */
++static unsigned long
++dw_hdmi_rockchip_get_tmds_rate(const struct drm_display_mode *mode, int bus_width)
++{
++	return div_u64((u64)mode->clock * 1000 * bus_width, 8);
++}
++
+ static void
+ dw_hdmi_rockchip_encoder_atomic_mode_set(struct drm_encoder *encoder,
+ 					 struct drm_crtc_state *crtc_state,
+@@ -324,8 +364,20 @@ dw_hdmi_rockchip_encoder_atomic_mode_set(struct drm_encoder *encoder,
+ {
+ 	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(encoder);
+ 	struct drm_display_mode *adj_mode = &crtc_state->adjusted_mode;
++	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
++
++	if (hdmi->phy && !conn_state->hdmi.tmds_char_rate) {
++		union phy_configure_opts opts = {};
++		int ret;
++
++		opts.hdmi.bpc = s->bus_width == 8 ? 8 : 10;
++		opts.hdmi.tmds_char_rate =
++			dw_hdmi_rockchip_get_tmds_rate(adj_mode, s->bus_width);
+ 
+-	if (hdmi->phy && conn_state->hdmi.tmds_char_rate) {
++		ret = phy_configure(hdmi->phy, &opts);
++		if (ret)
++			dev_err(hdmi->dev, "failed to configure phy: %d\n", ret);
++	} else if (hdmi->phy) {
+ 		union phy_configure_opts opts = {};
+ 
+ 		opts.hdmi.bpc = conn_state->hdmi.output_bpc;
+@@ -393,8 +445,11 @@ dw_hdmi_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
+ {
+ 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
+ 	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(encoder);
++	struct rockchip_crtc_state *old_state;
++	struct drm_crtc_state *old_crtc_state;
++	struct drm_bridge_state *bridge_state;
+ 	union phy_configure_opts opts = {};
+-	u32 bus_format;
++	u32 bus_format, format;
+ 
+ 	bus_format = dw_hdmi_rockchip_get_bus_format(encoder, conn_state);
+ 
+@@ -419,6 +474,21 @@ dw_hdmi_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
+ 	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
+ 	s->bus_format = bus_format;
+ 
++	/* the color depth at the output of the dw-hdmi bridge is relevant */
++	format = bus_format;
++	bridge_state = drm_atomic_get_new_bridge_state(crtc_state->state, hdmi->bridge);
++	if (bridge_state && bridge_state->output_bus_cfg.format != MEDIA_BUS_FMT_FIXED)
++		format = bridge_state->output_bus_cfg.format;
++	s->bus_width = dw_hdmi_rockchip_get_bus_width(format);
++
++	old_crtc_state = drm_atomic_get_old_crtc_state(crtc_state->state, crtc_state->crtc);
++	if (old_crtc_state && !crtc_state->mode_changed) {
++		old_state = to_rockchip_crtc_state(old_crtc_state);
++		if (s->bus_format != old_state->bus_format ||
++		    s->bus_width != old_state->bus_width)
++			crtc_state->mode_changed = true;
++	}
++
+ 	if (!hdmi->phy || !conn_state->hdmi.tmds_char_rate)
+ 		return 0;
+ 
+@@ -434,16 +504,6 @@ static const struct drm_encoder_helper_funcs dw_hdmi_rockchip_encoder_helper_fun
+ 	.atomic_check = dw_hdmi_rockchip_encoder_atomic_check,
+ };
+ 
+-static bool is_rgb(u32 format)
+-{
+-	switch (format) {
+-	case MEDIA_BUS_FMT_RGB888_1X24:
+-		return true;
+-	default:
+-		return false;
+-	}
+-}
+-
+ static u32 *dw_hdmi_rockchip_get_input_bus_fmts(struct drm_bridge *bridge,
+ 					struct drm_bridge_state *bridge_state,
+ 					struct drm_crtc_state *crtc_state,
+@@ -451,10 +511,28 @@ static u32 *dw_hdmi_rockchip_get_input_bus_fmts(struct drm_bridge *bridge,
+ 					u32 output_fmt,
+ 					unsigned int *num_input_fmts)
+ {
++	struct rockchip_hdmi *hdmi = to_rockchip_hdmi_bridge(bridge)->hdmi;
++	int bus_width = dw_hdmi_rockchip_get_bus_width(output_fmt);
++	union phy_configure_opts opts = {};
+ 	u32 *input_fmt;
+ 
+ 	*num_input_fmts = 0;
+ 
++	/* only the big vop supports 10-bit */
++	if (is_10bit(output_fmt) &&
++	    drm_of_encoder_active_endpoint_id(hdmi->dev->of_node, bridge->encoder))
++		return NULL;
++
++	/* the phy doesn't support each rate, use another format instead */
++	if (hdmi->phy && bus_width != 8) {
++		opts.hdmi.bpc = 10;
++		opts.hdmi.tmds_char_rate =
++			dw_hdmi_rockchip_get_tmds_rate(&crtc_state->adjusted_mode,
++						       bus_width);
++		if (phy_validate(hdmi->phy, PHY_MODE_HDMI, PHY_HDMI_MODE_TMDS, &opts))
++			return NULL;
++	}
++
+ 	if (!is_rgb(output_fmt))
+ 		return NULL;
+ 
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+index 4705dc6..01fceaa 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_drv.h
+@@ -57,6 +57,7 @@ struct rockchip_crtc_state {
+ 	u32 bus_format;
+ 	u32 bus_flags;
+ 	int color_space;
++	int bus_width;
+ };
+ #define to_rockchip_crtc_state(s) \
+ 		container_of(s, struct rockchip_crtc_state, base)

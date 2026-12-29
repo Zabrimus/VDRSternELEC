@@ -1,0 +1,136 @@
+From 2dae3de105101f59c449419add1b1b1f04beb69b Mon Sep 17 00:00:00 2001
+From: Jonas Karlman <jonas@kwiboo.se>
+Date: Fri, 20 Dec 2019 08:12:42 +0000
+Subject: [PATCH 12/59] WIP/1000: drm/rockchip: dw-hdmi: add bridge and switch
+ to drm_bridge_funcs
+
+Switch the dw-hdmi driver to drm_bridge_funcs by implementing
+a new local bridge, connecting it to the dw-hdmi bridge.
+
+Also enable bridge format negotiation by implementing
+atomic_get_input_bus_fmts and support for 8-bit RGB 4:4:4.
+
+Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+
+[ported to 7.4: keep the encoder helper funcs, they evaluate the bus format
+ since 7.4. The local bridge only limits the formats and is inserted before
+ the dw-hdmi bridge. Allocated with devm_drm_bridge_alloc(), replaces patch 0062]
+---
+diff --git a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+index 47ffb00..c8de7ae 100644
+--- a/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
++++ b/drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c
+@@ -14,6 +14,8 @@
+ #include <linux/regulator/consumer.h>
+ 
+ #include <drm/bridge/dw_hdmi.h>
++#include <drm/drm_atomic_state_helper.h>
++#include <drm/drm_bridge.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_managed.h>
+ #include <drm/drm_of.h>
+@@ -84,6 +86,15 @@ struct rockchip_hdmi {
+ 	struct phy *phy;
+ };
+ 
++/*
++ * First bridge of the chain, it only limits the bus formats between the vop
++ * and the dw-hdmi bridge to the ones supported by the vop.
++ */
++struct rockchip_hdmi_bridge {
++	struct drm_bridge base;
++	struct rockchip_hdmi *hdmi;
++};
++
+ static struct rockchip_hdmi *to_rockchip_hdmi(struct drm_encoder *encoder)
+ {
+ 	struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
+@@ -423,6 +434,47 @@ static const struct drm_encoder_helper_funcs dw_hdmi_rockchip_encoder_helper_fun
+ 	.atomic_check = dw_hdmi_rockchip_encoder_atomic_check,
+ };
+ 
++static bool is_rgb(u32 format)
++{
++	switch (format) {
++	case MEDIA_BUS_FMT_RGB888_1X24:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static u32 *dw_hdmi_rockchip_get_input_bus_fmts(struct drm_bridge *bridge,
++					struct drm_bridge_state *bridge_state,
++					struct drm_crtc_state *crtc_state,
++					struct drm_connector_state *conn_state,
++					u32 output_fmt,
++					unsigned int *num_input_fmts)
++{
++	u32 *input_fmt;
++
++	*num_input_fmts = 0;
++
++	if (!is_rgb(output_fmt))
++		return NULL;
++
++	input_fmt = kzalloc(sizeof(*input_fmt), GFP_KERNEL);
++	if (!input_fmt)
++		return NULL;
++
++	*num_input_fmts = 1;
++	*input_fmt = output_fmt;
++
++	return input_fmt;
++}
++
++static const struct drm_bridge_funcs dw_hdmi_rockchip_bridge_funcs = {
++	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
++	.atomic_create_state = drm_atomic_helper_bridge_create_state,
++	.atomic_get_input_bus_fmts = dw_hdmi_rockchip_get_input_bus_fmts,
++};
++
+ static int dw_hdmi_rockchip_genphy_init(struct dw_hdmi *dw_hdmi, void *data,
+ 					const struct drm_display_info *display,
+ 					const struct drm_display_mode *mode)
+@@ -637,6 +689,7 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
+ 	const struct dw_hdmi_plat_data *drv_data;
+ 	struct dw_hdmi_plat_data *plat_data;
+ 	struct drm_device *drm = data;
++	struct rockchip_hdmi_bridge *fmt_bridge;
+ 	struct drm_encoder *encoder;
+ 	struct rockchip_hdmi *hdmi;
+ 	int ret, index;
+@@ -728,6 +781,17 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
+ 			     FIELD_PREP_WM16(RK3568_HDMI_SCLIN_MSK, 1));
+ 	}
+ 
++	fmt_bridge = devm_drm_bridge_alloc(dev, struct rockchip_hdmi_bridge, base,
++					   &dw_hdmi_rockchip_bridge_funcs);
++	if (IS_ERR(fmt_bridge))
++		return PTR_ERR(fmt_bridge);
++
++	fmt_bridge->hdmi = hdmi;
++
++	ret = devm_drm_bridge_add(dev, &fmt_bridge->base);
++	if (ret)
++		return ret;
++
+ 	ret = drmm_encoder_init(drm, encoder, NULL, DRM_MODE_ENCODER_TMDS, NULL);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to init encoder\n");
+@@ -748,6 +812,14 @@ static int dw_hdmi_rockchip_bind(struct device *dev, struct device *master,
+ 				     "failed to find dw-hdmi bridge\n");
+ 	}
+ 
++	/* without a previous bridge it is inserted before the dw-hdmi bridge */
++	ret = drm_bridge_attach(encoder, &fmt_bridge->base, NULL, 0);
++	if (ret) {
++		drm_bridge_put(hdmi->bridge);
++		dw_hdmi_unbind(hdmi->hdmi);
++		return dev_err_probe(dev, ret, "failed to attach bridge\n");
++	}
++
+ 	return 0;
+ }
+ 

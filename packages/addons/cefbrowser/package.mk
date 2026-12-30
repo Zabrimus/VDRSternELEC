@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="cefbrowser"
-PKG_VERSION="47c81086ecb4a9909dbd1e9ec6b84769e8524f2c"
-PKG_SHA256="bbd2481abfdac96bc16dcc773ecab8a3e6842badc272611904ed5f661dcb05fd"
+PKG_VERSION="e695a01500a2d121ff0d9d86593e12c862e89b1e"
+PKG_SHA256="e16c771cb772dddd23d5110f166afe0237398cf94f3f14dc6a3d5bfcbdbfb3cc"
 PKG_LICENSE="LPGL"
 PKG_SITE="https://github.com/Zabrimus/cefbrowser"
 PKG_URL="https://github.com/Zabrimus/cefbrowser/archive/${PKG_VERSION}.zip"
@@ -10,7 +10,7 @@ PKG_SOURCE_DIR="cefbrowser-${PKG_VERSION}"
 PKG_DEPENDS_TARGET="toolchain atk libxml2 cups cef-at-spi2-core \
                     cef-libXcomposite cef-libXdamage cef-libXfixes cef-libXrandr cef-libXi cef-libXft \
                     cef-libX11 cef-libXext cef-libxcb cef-libXrender \
-                    openssl _cef _thrift curl"
+                    openssl _cef _thrift curl _adblock-rust"
 PKG_NEED_UNPACK="$(get_pkg_directory _cef)"
 PKG_DEPENDS_UNPACK="_cef"
 PKG_DEPENDS_CONFIG="_cef"
@@ -54,6 +54,7 @@ esac
 # content into Release of the build folder, next to the CEF files.
 PKG_MESON_OPTS_TARGET="-Darch=${DARCH} -Dsubarch=${DSUBARCH} -Dvdrsternelec=true \
                        -Drelease_dir=true \
+                       -Dadblock=enabled \
                        --wrap-mode=default"
 
 pre_configure_target() {

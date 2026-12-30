@@ -546,6 +546,37 @@ Single values replace the ones of the service, lists like ```Environment``` or `
   It replaces ```/storage/.config/system.d/cefbrowser.service```, which still uses the old directories, and also ```remotetranscode.service```.
   The previous files are saved as ```.bak```, own changes should be moved into a drop-in (see above).
 
+### Adblocker (filter lists)
+cefbrowser can block requests to advertising and tracking servers with filter lists in the syntax of EasyList and uBlock Origin.
+The lists are not part of VDR*ELEC, without them nothing is blocked.
+
+**Directory:** all files ```*.txt``` in ```/storage/.config/vdropt/adblock``` are used, other files are ignored.
+
+**Download:** e.g. the lists of [EasyList](https://easylist.to). They are not updated automatically, repeat the commands from time to time.
+```
+mkdir -p /storage/.config/vdropt/adblock
+cd /storage/.config/vdropt/adblock
+curl -fLO https://easylist.to/easylist/easylist.txt
+curl -fLO https://easylist.to/easylistgermany/easylistgermany.txt
+systemctl restart cefbrowser
+```
+Optionally ```https://easylist.to/easylist/easyprivacy.txt``` blocks tracking as well.
+
+**Parameter:** ```cefbrowser.service``` already starts cefbrowser with
+```
+--adblock=/storage/.config/vdropt/adblock
+```
+The short form is ```-k /storage/.config/vdropt/adblock```. Without this parameter the adblocker is always off. If cefbrowser is
+started in another way, add the parameter there. For another directory change it in a drop-in (see above): copy the complete
+line ```ExecStart=``` of ```systemctl cat cefbrowser``` below an empty ```ExecStart=```.
+
+**Switch off:** delete the lists or rename them (e.g. to ```easylist.txt.off```) and restart cefbrowser. ```journalctl -u cefbrowser```
+then shows the message ```AdBlocker: no filter lists (*.txt) in ...``` or ```AdBlocker: unable to read ...```, which can be ignored.
+
+- Only requests are blocked, elements of a page are not hidden.
+- The lists don't apply to YouTube, Prime Video and Amazon.
+- If an HbbTV application doesn't work anymore, test it without the lists first.
+
 ### remotetranscode
 remotetranscode is used to stream transcoded videos to VDR. It can also run on another, faster system or a system with a hardware encoder,
 the repository can be found at https://github.com/Zabrimus/remotetranscode.

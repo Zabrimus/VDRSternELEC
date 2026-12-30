@@ -55,6 +55,11 @@ echo "bl301_221119" >> tmp_b
 echo "bl301_xxxxxx" >> tmp_b
 echo "bl301_091020" >> tmp_b
 
+# CoreELEC: Module.symvers of these packages is used by aml_bt and AVL6862
+echo "w1-aml" >> tmp_b
+echo "w2-aml" >> tmp_b
+echo "media_modules-aml" >> tmp_b
+
 for i in $(sed '/^[[:space:]]*$/d' tmp_b | sort -u); do
     echo "$(get_build_dir $i)" >> dont_delete_packages
 done

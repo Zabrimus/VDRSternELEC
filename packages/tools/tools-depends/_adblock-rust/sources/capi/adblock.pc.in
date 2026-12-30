@@ -1,0 +1,9 @@
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: adblock
+Description: C interface of adblock-rust
+Version: @VERSION@
+Libs: -L${libdir} -ladblock -lgcc_s -lpthread -ldl -lm
+Cflags: -I${includedir}

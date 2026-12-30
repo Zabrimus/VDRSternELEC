@@ -1,0 +1,60 @@
+diff -u a/audio.c b/audio.c
+--- a/audio.c	2026-12-30 18:26:53.099244546 +0100
++++ b/audio.c	2026-12-30 18:26:53.121142846 +0100
+@@ -2515,6 +2515,26 @@
+ }
+ 
+ /**
++**	Wake up the audio thread, if the ring buffer is full.
++**
++**	The thread may go to sleep (pause, new audio format, flush) after the buffer
++**	has been filled by a source faster than real time. Usually AudioEnqueue starts
++**	it again, but it isn't called any more as long as the buffer is full.
++*/
++void AudioWakeup(void)
++{
++#ifdef USE_AUDIO_THREAD
++    if (AudioThread) {
++        pthread_mutex_lock(&AudioMutex);
++        AudioPaused = 0;
++        AudioRunning = 1;
++        pthread_cond_signal(&AudioStartCond);
++        pthread_mutex_unlock(&AudioMutex);
++    }
++#endif
++}
++
++/**
+ **	Pause audio.
+ */
+ void AudioPause(void)
+diff -u a/audio.h b/audio.h
+--- a/audio.h	2026-12-30 18:26:53.099349137 +0100
++++ b/audio.h	2026-12-30 18:26:53.121469829 +0100
+@@ -40,6 +40,7 @@
+ extern int AudioSetup(int *, int *, int);   ///< setup audio output
+ 
+ extern void AudioPlay(void);            ///< play audio
++extern void AudioWakeup(void);          ///< wake up the audio thread, if the buffer is full
+ extern void AudioPause(void);           ///< pause audio
+ 
+ extern void AudioSetBufferTime(int);    ///< set audio buffer time
+diff -u a/softhddev.c b/softhddev.c
+--- a/softhddev.c	2026-12-30 18:26:53.099467727 +0100
++++ b/softhddev.c	2026-12-30 18:26:53.121758915 +0100
+@@ -1035,6 +1035,7 @@
+ 
+     // dont fill audio buffers too much
+     if (AudioGetBufferUsedbytes() > AUDIO_MAX_BUFFERS) {
++        AudioWakeup();
+         usleep(10);
+         return 0;
+     }
+@@ -1275,6 +1276,7 @@
+ 
+     // dont fill audio buffers too much
+     if (AudioGetBufferUsedbytes() > AUDIO_MAX_BUFFERS) {
++        AudioWakeup();
+         usleep(1000);
+         return 0;
+     }

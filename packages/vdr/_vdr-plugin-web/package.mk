@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0
 
 PKG_NAME="_vdr-plugin-web"
-PKG_VERSION="c78e4285cdf63c4221743539044dacc7c5bfc2be"
-PKG_SHA256="47b0e834b8117d072fc53b9353c7922348e52807b567d169e8fc8c7ab5741b49"
+PKG_VERSION="101d7117ac0f0bfe0e3c550222d48d3016e49614"
+PKG_SHA256="15d002882abc143212f024abce7515ae1b72d565a17616e31578728bed56dea7"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/Zabrimus/vdr-plugin-web"
 PKG_URL="https://github.com/Zabrimus/vdr-plugin-web/archive/${PKG_VERSION}.zip"

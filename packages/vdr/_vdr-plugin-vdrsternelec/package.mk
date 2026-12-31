@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-vdrsternelec"
-PKG_VERSION="909824173b5b388b51635b8421ffecddf8fec768"
-PKG_SHA256="a125eb5f5709604a0832f0a7487da903b6783239664cd53ad5731b47b477cca6"
+PKG_VERSION="505ee9b37f1f23ea08e3c0c51f41d2c2289658d5"
+PKG_SHA256="8195c06ee9a9ee95df0d6d2ea4e645e61b01b21543fdc77aabfc15e1a1eb6c6c"
 PKG_LICENSE="GPL"
 PKG_SITE="https://github.com/rellla/vdr-plugin-vdrsternelec"
 PKG_URL="https://github.com/rellla/vdr-plugin-vdrsternelec/archive/${PKG_VERSION}.zip"

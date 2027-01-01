@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 PKG_NAME="_vdr-plugin-skinlcarsng"
-PKG_VERSION="91bd6cb43aa02c1383bf211d8f7362982da94c11"
-PKG_SHA256="ac8149f7f3cca257d645aed9b8131e045afaf945eaf331f911a57e49d0f259ce"
+PKG_VERSION="7757d5834d5519e5b6fffb73f2fc01b7b09d2e7d"
+PKG_SHA256="f700f1c54ed0fda29eba3183fa94d1fa66a61d10c1385db8312f5de0c8b3ca86"
 PKG_LICENSE="GPL"
 PKG_SITE="https://gitlab.com/kamel5/skinlcarsng.git"
 PKG_URL="https://gitlab.com/kamel5/skinlcarsng/-/archive/${PKG_VERSION}/skinlcarsng-${PKG_VERSION}.tar.gz"
